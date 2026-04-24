@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISED Theory – Interactive Study Guide | Brown School</title>
+<style>
+:root{--navy:#1e3a5f;--gold:#c9960c;--lgold:#f0d080;--bg:#f0f4f8;--white:#ffffff;--txt:#2c3e50;--muted:#6b7280;--border:#e2e8f0;--green:#2d7d46;--red:#c0392b;--blue:#1a6b8a;--purple:#7b1fa2;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+header{background:var(--navy);color:#fff;padding:18px 0 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.35);}
+.hdr-title{text-align:center;padding:0 20px 14px;}
+.hdr-title h1{font-size:1.45em;letter-spacing:1px;}
+.hdr-title p{font-size:.8em;color:var(--lgold);font-style:italic;}
+nav{display:flex;overflow-x:auto;background:rgba(0,0,0,.22);scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+nav button{background:none;border:none;color:rgba(255,255,255,.75);padding:11px 16px;cursor:pointer;font-size:.82em;white-space:nowrap;font-family:inherit;transition:all .2s;}
+nav button:hover,nav button.active{background:var(--gold);color:#fff;font-weight:bold;}
+main{max-width:1150px;margin:0 auto;padding:28px 18px;}
+.section{display:none;}.section.active{display:block;}
+.card{background:var(--white);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.card h2{color:var(--navy);border-bottom:3px solid var(--gold);padding-bottom:9px;margin-bottom:14px;}
+.sec-title{font-size:1.45em;color:var(--navy);margin-bottom:18px;padding-bottom:9px;border-bottom:3px solid var(--gold);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:768px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr;}}
+@media(max-width:500px){.grid2,.grid3,.grid4{grid-template-columns:1fr;}}
+.btn{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-size:.92em;font-family:inherit;transition:all .2s;}
+.btn-navy{background:var(--navy);color:#fff;}.btn-navy:hover{background:#2a4f82;}
+.btn-gold{background:var(--gold);color:#fff;}.btn-gold:hover{background:#b8860b;}
+.btn-out{background:transparent;border:2px solid var(--navy);color:var(--navy);}.btn-out:hover{background:var(--navy);color:#fff;}
+.badge{display:inline-block;background:var(--navy);color:var(--gold);padding:2px 9px;border-radius:20px;font-size:.73em;margin-bottom:7px;}
+.tag{display:inline-block;background:var(--navy);color:#fff;padding:2px 9px;border-radius:20px;font-size:.73em;margin:2px;}
+/* HOME */
+.stat-card{background:var(--navy);color:#fff;border-radius:10px;padding:18px;text-align:center;}
+.stat-card .num{font-size:2.1em;font-weight:bold;color:var(--gold);}
+.stat-card .lbl{font-size:.78em;color:rgba(255,255,255,.8);margin-top:4px;}
+.t-card{background:#fff;border-radius:10px;padding:16px;border-left:5px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.07);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.t-card:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.12);}
+.t-card h3{color:var(--navy);font-size:.95em;margin-bottom:5px;}
+.t-card p{color:var(--muted);font-size:.82em;}
+.fw-step{background:#fff;border:2px solid var(--gold);border-radius:10px;padding:14px 16px;text-align:center;flex:1;min-width:130px;}
+.fw-step .sl{font-size:2em;font-weight:900;color:var(--navy);}
+.fw-step .sn{font-size:.85em;font-weight:bold;color:var(--gold);margin:4px 0;}
+.fw-step .sq{font-size:.76em;color:var(--muted);font-style:italic;}
+.fw-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0;}
+/* THEORIES ACCORDION */
+.acc-item{background:#fff;border-radius:10px;margin-bottom:11px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.acc-hdr{background:var(--navy);color:#fff;padding:15px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:1em;font-weight:bold;}
+.acc-hdr:hover{background:#2a4f82;}
+.acc-hdr .arr{transition:transform .3s;font-size:1.1em;}
+.acc-hdr.open .arr{transform:rotate(180deg);}
+.acc-body{display:none;padding:20px;}
+.acc-body.open{display:block;}
+.dauca{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px;}
+@media(max-width:600px){.dauca{grid-template-columns:1fr;}}
+.db{border-radius:8px;padding:14px;}
+.db h4{font-size:.88em;margin-bottom:7px;letter-spacing:.4px;}
+.db ul{padding-left:17px;}.db li{font-size:.85em;margin-bottom:4px;}
+.d1{background:#e8f4f8;border-left:4px solid var(--blue);}.d1 h4{color:var(--blue);}
+.d2{background:#e8f5e9;border-left:4px solid var(--green);}.d2 h4{color:var(--green);}
+.d3{background:#fff8e1;border-left:4px solid var(--gold);}.d3 h4{color:#b8860b;}
+.d4{background:#fce4e4;border-left:4px solid var(--red);}.d4 h4{color:var(--red);}
+.d5{background:#f3e5f5;border-left:4px solid var(--purple);}.d5 h4{color:var(--purple);}
+/* READINGS */
+.mod-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.mod-tab{padding:5px 13px;border:2px solid var(--navy);border-radius:20px;cursor:pointer;font-size:.82em;font-family:inherit;background:#fff;color:var(--navy);transition:all .2s;}
+.mod-tab.active,.mod-tab:hover{background:var(--navy);color:#fff;}
+.rd-sec{display:none;}.rd-sec.active{display:block;}
+.rd-item{border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:11px;background:#fff;}
+.rd-item h4{color:var(--navy);margin-bottom:7px;font-size:.95em;}
+.rd-item p{font-size:.85em;line-height:1.6;}
+/* FLASHCARDS */
+.fc-wrap{perspective:1000px;width:100%;max-width:580px;height:270px;margin:0 auto 25px;cursor:pointer;}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s;}
+.fc-inner.flipped{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;}
+.fc-front{background:var(--navy);color:#fff;}
+.fc-front h3{font-size:1.3em;margin-bottom:9px;}
+.fc-front p{font-size:.85em;color:var(--lgold);}
+.fc-back{background:var(--gold);color:#fff;transform:rotateY(180deg);}
+.fc-back p{font-size:.92em;line-height:1.65;}
+.fc-ctrl{display:flex;justify-content:space-between;align-items:center;max-width:580px;margin:0 auto 10px;}
+.fc-prog{color:var(--muted);font-size:.88em;}
+.prog-bar-wrap{width:100%;background:#e2e8f0;border-radius:10px;height:7px;margin-bottom:18px;max-width:580px;margin-left:auto;margin-right:auto;}
+.prog-bar{height:100%;background:var(--gold);border-radius:10px;transition:width .3s;}
+/* QUIZ */
+.q-card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:18px;}
+.q-text{font-size:1.05em;color:var(--navy);font-weight:bold;margin-bottom:18px;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+@media(max-width:500px){.opts{grid-template-columns:1fr;}}
+.opt{padding:13px;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;text-align:left;font-size:.88em;font-family:inherit;transition:all .2s;}
+.opt:hover{border-color:var(--navy);background:#f0f4f8;}
+.opt.correct{background:#d4edda;border-color:#28a745;color:#155724;pointer-events:none;}
+.opt.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24;pointer-events:none;}
+.opt.disabled{pointer-events:none;opacity:.7;}
+.fb{padding:11px 16px;border-radius:8px;margin-top:13px;font-weight:bold;display:none;}
+.fb.correct{background:#d4edda;color:#155724;display:block;}
+.fb.wrong{background:#f8d7da;color:#721c24;display:block;}
+.score-pill{background:var(--navy);color:#fff;padding:7px 16px;border-radius:20px;font-weight:bold;font-size:.88em;}
+.quiz-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.quiz-sel select{padding:7px 13px;border-radius:8px;border:2px solid var(--navy);color:var(--navy);font-family:inherit;font-size:.9em;cursor:pointer;}
+.result-box{text-align:center;padding:30px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.result-box .big{font-size:3em;}
+.result-box .sc{font-size:2.3em;font-weight:bold;color:var(--navy);}
+/* KAHOOT */
+.kh-wrap{max-width:780px;margin:0 auto;}
+.kh-hdr{background:#46178f;color:#fff;border-radius:12px;padding:18px;text-align:center;margin-bottom:18px;}
+.kh-hdr h2{font-size:1.7em;letter-spacing:2px;}
+.kh-q{background:#333;color:#fff;border-radius:12px;padding:28px 22px;text-align:center;font-size:1.15em;font-weight:bold;margin-bottom:18px;min-height:95px;display:flex;align-items:center;justify-content:center;}
+.kh-timer{font-size:2.2em;font-weight:bold;color:#46178f;text-align:center;margin-bottom:13px;}
+.kh-ans{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.kh-btn{padding:23px 13px;border:none;border-radius:10px;color:#fff;font-size:1em;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:11px;font-family:inherit;transition:transform .15s;}
+.kh-btn:hover{transform:scale(1.02);}
+.kh-btn:disabled{opacity:.55;cursor:default;transform:none;}
+.k-r{background:#e21b3c;}.k-b{background:#1368ce;}.k-y{background:#d89e00;color:#222;}.k-g{background:#26890c;}
+.kh-sc{text-align:center;font-size:1.1em;margin-bottom:13px;color:var(--navy);font-weight:bold;}
+.kh-fb{text-align:center;padding:18px;border-radius:12px;font-size:1.2em;font-weight:bold;display:none;margin-bottom:13px;}
+.kh-fb.correct{background:#d4edda;color:#155724;display:block;}
+.kh-fb.wrong{background:#f8d7da;color:#721c24;display:block;}
+.kh-results{text-align:center;padding:30px;background:#46178f;color:#fff;border-radius:14px;}
+.kh-results .fscore{font-size:3.2em;font-weight:bold;color:#ffa602;}
+.kh-start{text-align:center;padding:36px;}
+.kh-logo{font-size:2.8em;font-weight:900;color:#46178f;letter-spacing:3px;margin-bottom:8px;}
+/* COMPARE */
+.cmp-table{width:100%;border-collapse:collapse;margin-top:13px;font-size:.88em;}
+.cmp-table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;}
+.cmp-table td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+.cmp-table tr:nth-child(even) td{background:#f8f9fa;}
+.cmp-table .th-cat{background:#4a5568!important;font-style:italic;}
+.cmp-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.cmp-tab{padding:5px 13px;border:2px solid var(--navy);border-radius:20px;cursor:pointer;font-size:.82em;font-family:inherit;background:#fff;color:var(--navy);transition:all .2s;}
+.cmp-tab.active,.cmp-tab:hover{background:var(--navy);color:#fff;}
+.cmp-sec{display:none;}.cmp-sec.active{display:block;}
+/* ASSIGNMENTS */
+.asgn-hdr{background:var(--navy);color:#fff;padding:18px 22px;border-radius:12px 12px 0 0;}
+.asgn-hdr h3{font-size:1.1em;margin-bottom:4px;}
+.asgn-hdr .pts{color:var(--lgold);font-size:.88em;}
+.asgn-body{background:#fff;border-radius:0 0 12px 12px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:22px;}
+.chk li{list-style:none;padding:7px 0 7px 28px;position:relative;border-bottom:1px solid #f0f4f8;font-size:.88em;}
+.chk li::before{content:'☐';position:absolute;left:0;color:var(--gold);font-size:1.05em;}
+.outline{background:#f0f4f8;border-left:4px solid var(--navy);padding:14px 18px;border-radius:0 8px 8px 0;margin-top:13px;}
+.outline h4{color:var(--navy);margin-bottom:9px;}
+.outline ol,.outline ul{padding-left:18px;}
+.outline li{font-size:.87em;margin-bottom:5px;}
+.rub-row{display:flex;gap:9px;margin-bottom:7px;}
+.rub-c{flex:1;background:#f8f9fa;padding:9px;border-radius:6px;font-size:.83em;}
+.rub-p{background:var(--navy);color:var(--gold);padding:5px 11px;border-radius:6px;font-weight:bold;white-space:nowrap;align-self:center;}
+footer{text-align:center;padding:26px;color:var(--muted);font-size:.82em;border-top:1px solid var(--border);margin-top:36px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-title">
+    <h1>🌍 ISED Theory — Interactive Study Guide</h1>
+    <p>S50-5030 · International Social Development Theory · Brown School, Washington University in St. Louis</p>
+    <p style="font-size:.76em;color:rgba(255,255,255,.65);margin-top:4px;letter-spacing:.5px;">Created by Jenika Towana Scott, M.S.W. (PhD Student)</p>
+  </div>
+  <nav>
+    <button class="active" data-s="home" onclick="show('home',this)">🏠 Home</button>
+    <button data-s="theories" onclick="show('theories',this)">📖 Theories</button>
+    <button data-s="readings" onclick="show('readings',this)">📚 Readings</button>
+    <button data-s="flashcards" onclick="show('flashcards',this)">🃏 Flashcards</button>
+    <button data-s="quiz" onclick="show('quiz',this)">❓ Quiz</button>
+    <button data-s="kahoot" onclick="show('kahoot',this)">🎮 Kahoot!</button>
+    <button data-s="compare" onclick="show('compare',this)">⚖️ Compare</button>
+    <button data-s="assignments" onclick="show('assignments',this)">📝 Assignments</button>
+  </nav>
+</header>
+<main>
+<!-- ===== HOME ===== -->
+<div id="home" class="section active">
+  <div class="card">
+    <h2>Welcome to Your ISED Theory Study Guide</h2>
+    <p style="line-height:1.7;font-size:.95em;">This interactive guide covers <strong>all 13 modules</strong> of International Social Development Theory. Use the tabs above to navigate flashcards, quizzes, a Kahoot-style game, theory comparisons, reading summaries, and assignment guides. Everything is drawn directly from your syllabus, slides, and required readings.</p>
+  </div>
+  <div class="grid4" style="margin-bottom:24px;">
+    <div class="stat-card"><div class="num">13</div><div class="lbl">Course Modules</div></div>
+    <div class="stat-card"><div class="num">34</div><div class="lbl">Required Readings</div></div>
+    <div class="stat-card"><div class="num">9</div><div class="lbl">Major Theories</div></div>
+    <div class="stat-card"><div class="num">3</div><div class="lbl">Major Assignments</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🧭 Theory Discussion Framework — DAUCA</h2>
+    <p style="font-size:.88em;color:var(--muted);margin-bottom:4px;">Every theory in this course can be analyzed using this 5-step framework:</p>
+    <div class="fw-wrap">
+      <div class="fw-step"><div class="sl">D</div><div class="sn">DEFINE</div><div class="sq">What is it?</div></div>
+      <div class="fw-step"><div class="sl">A</div><div class="sn">ATTEND</div><div class="sq">What does it cause you to pay attention to?</div></div>
+      <div class="fw-step"><div class="sl">U</div><div class="sn">APPRECIATE</div><div class="sq">What are its strengths?</div></div>
+      <div class="fw-step"><div class="sl">C</div><div class="sn">CRITIQUE</div><div class="sq">What are its weaknesses?</div></div>
+      <div class="fw-step"><div class="sl">A</div><div class="sn">APPLY</div><div class="sq">How is it used in practice?</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 What Makes a Good Theory? (7 Criteria)</h2>
+    <div class="grid2">
+      <div style="background:#f0f4f8;border-radius:8px;padding:14px;">
+        <ul style="padding-left:18px;line-height:1.9;font-size:.9em;">
+          <li><strong>Dynamic / Predictive</strong> — explains change over time</li>
+          <li><strong>Parsimonious</strong> — simple yet powerful</li>
+          <li><strong>Non-Obvious</strong> — reveals what we couldn't see before</li>
+          <li><strong>Versatile</strong> — applies across different contexts</li>
+        </ul>
+      </div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:14px;">
+        <ul style="padding-left:18px;line-height:1.9;font-size:.9em;">
+          <li><strong>Comprehensive yet Balanced</strong> — covers key factors without overreach</li>
+          <li><strong>Provocative</strong> — challenges assumptions, sparks debate</li>
+          <li><strong>Testable</strong> — can be verified or falsified empirically</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="sec-title">🗺️ Course Module Map</p>
+  <div class="grid3">
+    <div class="t-card" onclick="goTheory('mod4')"><span class="badge">MOD 4</span><h3>Modernization Theory</h3><p>Rostow · Midgeley · Sahlins · Carneiro</p></div>
+    <div class="t-card" onclick="goTheory('mod5')"><span class="badge">MOD 5</span><h3>Dependency &amp; World Systems</h3><p>Dos Santos · Wallerstein · Rist · Wolf</p></div>
+    <div class="t-card" onclick="goTheory('mod6')"><span class="badge">MOD 6</span><h3>Neoliberalism / SAPs</h3><p>Stiglitz · Riddell</p></div>
+    <div class="t-card" onclick="goTheory('mod7')"><span class="badge">MOD 7</span><h3>Capabilities &amp; Human Dev.</h3><p>Sen · Easterly · Kabeer</p></div>
+    <div class="t-card" onclick="goTheory('mod8')"><span class="badge">MOD 8</span><h3>Post-Development</h3><p>Escobar · Ferguson · Blaikie</p></div>
+    <div class="t-card" onclick="goTheory('mod9')"><span class="badge">MOD 9</span><h3>Participatory Development</h3><p>Chambers · Kapoor · Agarwal</p></div>
+    <div class="t-card" onclick="goTheory('mod10')"><span class="badge">MOD 10</span><h3>Theories of Change &amp; Logic Models</h3><p>TOC · Logic Model · Indicators</p></div>
+    <div class="t-card" onclick="goTheory('mod11')"><span class="badge">MOD 11</span><h3>Human Rights &amp; Gender</h3><p>Gauri · Chant &amp; Sweetman · Kabeer</p></div>
+    <div class="t-card" onclick="goTheory('mod13')"><span class="badge">MOD 13</span><h3>Good Governance</h3><p>Faguet · Abrahamsen · Ostrom</p></div>
+  </div>
+</div>
+<!-- ===== THEORIES ===== -->
+<div id="theories" class="section">
+  <p class="sec-title">📖 Theory Deep Dives (DAUCA Framework)</p>
+
+  <div class="acc-item" id="mod4">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 4 · Modernization Theory <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> W.W. Rostow · James Midgeley · Marshall Sahlins · Robert Carneiro · Gilbert Rist</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Development = linear, universal progression from "traditional" to "modern" society</li>
+          <li>Emerged post-WWII (Truman's Point 4, 1949; Marshall Plan)</li>
+          <li>Based on Western experience; economic growth is THE measure</li>
+          <li><strong>Rostow's 5 Stages:</strong> Traditional → Pre-Conditions for Take-Off → Take-Off → Drive to Maturity → Age of High Mass Consumption</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Capital accumulation and technology transfer</li>
+          <li>GDP and per-capita income growth</li>
+          <li>Market dynamics and trade liberalization</li>
+          <li>Institutional structures (Midgeley: social welfare as vehicle for development)</li>
+          <li>Historical trajectory of "advanced" nations</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Explains pre-20th century society reasonably well</li>
+          <li>Provides insight into prevailing market ideology</li>
+          <li>Strong on dynamics of material exchange — production &amp; consumption</li>
+          <li>Intuitive and widely understood framework</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>Weak on social outcomes; ignores inequality</li>
+          <li>Assumes universal benefit from economic growth</li>
+          <li>Quantity of growth over quality of growth</li>
+          <li>Accepts exploitation, marginalization, and underdevelopment</li>
+          <li>Sahlins challenged it: hunter-gatherers were the "Original Affluent Society"</li>
+          <li>Ethnocentric — imposes Western path on all societies</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>Foreign aid as capital injection to trigger "take-off"</li>
+        <li>Technology transfer programs (Green Revolution)</li>
+        <li>Infrastructure investment (roads, dams) as preconditions</li>
+        <li>Microfinance as a modernization tool (Roy)</li>
+        <li>Ask: Does a given policy assume all countries follow the same path?</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod5">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 5 · Dependency &amp; World Systems Theory <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> Raul Prebisch · Immanuel Wallerstein · Theotônio Dos Santos · Gilbert Rist · Eric Wolf</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Emerged 1950s–60s in Latin America; Marxist orientation</li>
+          <li>World economy = ongoing system of exploitation of Periphery by Core</li>
+          <li>Economic growth is a <strong>zero-sum game</strong></li>
+          <li>Development of Core = Underdevelopment of Periphery</li>
+          <li><strong>Three Zones (Wallerstein):</strong> Core · Semi-Periphery · Periphery</li>
+          <li>Slavery → Colonialism → Neo-Colonialism (MNCs)</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Historical power imbalances and colonial legacies</li>
+          <li>Unequal terms of trade (primary exports locked in)</li>
+          <li>Role of multinational corporations</li>
+          <li>External factors blocking development</li>
+          <li>Global inequality and North-South divide</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Came out of the Global South — non-Western perspective</li>
+          <li>Acknowledges existing power imbalances &amp; historical injustices</li>
+          <li>Simple and applicable at various levels of practice</li>
+          <li>Explains persistent global inequality and globalization dynamics</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>Still assumes economic growth should be the focus</li>
+          <li>Overly focused on external factors; overlooks internal dynamics</li>
+          <li>Cannot explain explosive economic growth in SE Asia (Asian Tigers)</li>
+          <li>Deterministic — leaves little room for agency</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>Analyzing trade agreements for unequal exchange</li>
+        <li>South-South cooperation as alternative to Core dependency</li>
+        <li>Critiquing IMF/World Bank structural adjustment</li>
+        <li>Examining MNC impacts on local economies</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod6">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 6 · Neoliberalism &amp; Structural Adjustment <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> Joseph Stiglitz · J. Barry Riddell</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Emerged late 1970s; dominant theory of the 1980s (Reagan/Thatcher era)</li>
+          <li>Reprise of Modernization + Laissez-Faire + Free Market Capitalism</li>
+          <li><strong>Washington Consensus:</strong> IMF + World Bank + US Treasury standardized policy prescriptions</li>
+          <li><strong>SAP Components:</strong> Deregulate · Lower inflation · Reduce deficit · Privatize · Austerity · Free Trade</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Fiscal discipline and budget deficits</li>
+          <li>Inflation rates and currency value</li>
+          <li>Trade liberalization and foreign investment</li>
+          <li>Privatization of state enterprises</li>
+          <li>Reduction of government "inefficiency"</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Greater competition improves quality &amp; lowers prices</li>
+          <li>Increased efficiency through less regulation</li>
+          <li>Led to some debt reduction and cancellation</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>Socio-economic progress greater during 1960–80 than post-1980 (Stiglitz)</li>
+          <li>Higher taxes/interest rates → recession and unemployment</li>
+          <li>Spending cuts hurt the poor most; social development ignored</li>
+          <li>Privatization raised prices of public services</li>
+          <li>Countries adopting free markets developed MORE slowly (Riddell on Sub-Saharan Africa)</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>Analyzing IMF loan conditionality</li>
+        <li>Evaluating privatization outcomes in health/education</li>
+        <li>Critiquing austerity policies and their social costs</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod7">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 7 · Capabilities &amp; Human Development <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> Amartya Sen · Mahbub ul Haq · William Easterly · Naila Kabeer</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Development = expansion of substantive <strong>freedoms and capabilities</strong></li>
+          <li>Not just income growth — quality of life, agency, wellbeing</li>
+          <li><strong>Sen's 5 Real Freedoms:</strong> Economic opportunity · Political freedom · Social opportunities (health, edu) · Transparency · Security</li>
+          <li><strong>HDI (Mahbub ul Haq):</strong> Life expectancy + Education + Decent standard of living</li>
+          <li>Freedoms = scaffolding supporting a full, rich life</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Individual/household social, economic, political status</li>
+          <li>Intangible development — culture, fulfillment, dignity</li>
+          <li>Quality of life and fair distribution</li>
+          <li>Inequities, rights, and empowerment</li>
+          <li>Social cohesion and institutions (Easterly)</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Places person's wellbeing at the center</li>
+          <li>Attention to quality of economic growth</li>
+          <li>Spotlights inequity, exploitation, dependency</li>
+          <li>Respects indigenous and traditional livelihoods</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>More challenging to measure than GDP</li>
+          <li>Some see it as subjective, not central to growth</li>
+          <li>Difficult to achieve in resource-constrained contexts</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>HDI rankings to compare countries beyond GDP</li>
+        <li>Kabeer's empowerment framework: Agency + Resources + Achievements</li>
+        <li>Easterly: social cohesion and institutions as growth enablers</li>
+        <li>Evaluating programs by their impact on freedoms, not just incomes</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod8">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 8 · Post-Development &amp; Post-Structural Theory <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> Arturo Escobar · James Ferguson &amp; Larry Lohmann · Piers Blaikie · Robert Chambers</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Development is a <strong>Western discourse</strong> — ethnocentric, universalist, synonymous with imperialism</li>
+          <li>Escobar: "Development" constructed the "Third World" as backward and inferior</li>
+          <li>Ferguson: Development apparatus = <strong>Anti-Politics Machine</strong> — depoliticizes poverty</li>
+          <li>Local, pluralistic, grassroots movements produce lasting change</li>
+          <li>Empiricism is one of many "ways of knowing" — approach with skepticism</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Power relations embedded in development discourse</li>
+          <li>Local knowledge vs. Western expertise</li>
+          <li>Historical and colonial context of "underdevelopment"</li>
+          <li>Who benefits from development narratives?</li>
+          <li>Hidden political effects of technocratic interventions</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Applicable globally and domestically</li>
+          <li>Considers mezzo-level more than other theories</li>
+          <li>Flexible, adaptable — focuses on context</li>
+          <li>Potentially fosters equity and justice</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>Siloes and isolates communities from one another</li>
+          <li>Contrary to universalism of human rights approach</li>
+          <li>Inefficient — contentious debates over meaning</li>
+          <li>Unrealistic: can nation-states prosper outside global economy?</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>Escobar: Question who defines "development" problems and solutions</li>
+        <li>Ferguson: Ask whether aid programs depoliticize structural issues</li>
+        <li>Blaikie: Political ecology approach to environmental-development issues</li>
+        <li>Ask: Who is speaking? Whose knowledge counts? Who benefits?</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod9">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 9 · Participatory Development <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:4px;"><strong>Key Authors:</strong> Robert Chambers · Ilan Kapoor · Bina Agarwal · Ellen van Holstein</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE</h4><ul>
+          <li>Engage all stakeholders; prioritize beneficiary perspective and ownership</li>
+          <li>Reaction to failure of top-down approaches</li>
+          <li>Rejects dominance of Western knowledge and experts</li>
+          <li><strong>Methods:</strong> RRA · PRA · PAR · PALM · PLA</li>
+          <li><strong>Arnstein's Ladder (1969):</strong> Non-participation → Tokenism → Citizen Power (8 rungs)</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 ATTEND TO</h4><ul>
+          <li>Local knowledge, expertise, and coping strategies</li>
+          <li>Who is included — and excluded — from "participation"</li>
+          <li>Power dynamics within communities</li>
+          <li>Ownership and sustainability of interventions</li>
+          <li>Context, lived experience, marginalized voices</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ APPRECIATE (Strengths)</h4><ul>
+          <li>Greater effectiveness through local knowledge</li>
+          <li>More sustainable — greater buy-in and ownership</li>
+          <li>Less costly — fewer external experts needed</li>
+          <li>Can mobilize and empower communities</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ CRITIQUE (Weaknesses)</h4><ul>
+          <li>Scalability challenges</li>
+          <li>Slow and time-consuming; potentially more political</li>
+          <li>Local elites can hijack the process (Kapoor)</li>
+          <li>Women, children, indigenous groups often excluded (Agarwal)</li>
+          <li>Paternalistic tendencies persist; community desires vs. evidence</li>
+        </ul></div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 APPLY</h4><ul>
+        <li>Design participatory needs assessments with marginalized groups</li>
+        <li>Use Arnstein's Ladder to evaluate true depth of participation</li>
+        <li>Van Holstein: Audit for power imbalances in urban renewal projects</li>
+        <li>Agarwal: Build gender-specific inclusion mechanisms into forestry governance</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod10">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 10 · Theories of Change &amp; Logic Models <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <div class="grid2">
+        <div style="background:#f0f4f8;border-radius:8px;padding:16px;">
+          <h4 style="color:var(--navy);margin-bottom:10px;">Theory of Change (TOC)</h4>
+          <ul style="padding-left:16px;font-size:.87em;line-height:1.8;">
+            <li>Broad, conceptual map of WHY a program works</li>
+            <li>Makes assumptions explicit</li>
+            <li>If-then causal logic</li>
+            <li><strong>USAID Components:</strong> Context · Outcomes · Leverage Points · Interventions · Assumptions</li>
+            <li>Question: "Why would this work?"</li>
+          </ul>
+        </div>
+        <div style="background:#f0f4f8;border-radius:8px;padding:16px;">
+          <h4 style="color:var(--navy);margin-bottom:10px;">Logic Model</h4>
+          <ul style="padding-left:16px;font-size:.87em;line-height:1.8;">
+            <li>Narrower, practical HOW a program operates</li>
+            <li><strong>Components (left → right):</strong></li>
+            <li>Inputs → Activities → Outputs → Outcomes → Goal</li>
+            <li>Indicators at each level must be <strong>QQT</strong>: Quantity + Quality + Timeframe</li>
+            <li>Question: "How will this work?"</li>
+          </ul>
+        </div>
+      </div>
+      <div class="db d5" style="margin-top:13px;"><h4>🛠 KEY DISTINCTIONS</h4><ul>
+        <li><strong>Output</strong> = direct product of activity (units of service, # trained)</li>
+        <li><strong>Outcome</strong> = change in target population (knowledge, behavior, status)</li>
+        <li><strong>Goal/Impact</strong> = large-scale, long-term change</li>
+        <li>TOC is broader and more conceptual; Logic Model is more operational and practical</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod11">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 11 · Human Rights, Gender &amp; Social Development <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:8px;"><strong>Key Authors:</strong> Gauri &amp; Gloppen · Chant &amp; Sweetman · Naila Kabeer</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 HRBA — Human Rights-Based Approach</h4><ul>
+          <li>Transforms development from meeting needs → enabling people to CLAIM rights</li>
+          <li><strong>Rights Holders</strong> = People/Citizens</li>
+          <li><strong>Duty Bearers</strong> = The State (+ corporations, international orgs)</li>
+          <li>Rights are universal, inalienable birthright — not granted by government</li>
+          <li>Foundation: UN Declaration of Human Rights (1948)</li>
+        </ul></div>
+        <div class="db d2"><h4>👁 Gender in Development</h4><ul>
+          <li>Chant &amp; Sweetman: "Smart economics" instrumentalizes women for efficiency — fixes women, not the world</li>
+          <li>Kabeer: Empowerment = Agency + Access to Resources + Achievements</li>
+          <li>MDG critique: gender framed in market-oriented terms, ignores structural inequality</li>
+          <li>True empowerment requires meaningful choices about matters affecting one's life</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ Strengths of HRBA</h4><ul>
+          <li>Legally binding international framework</li>
+          <li>Addresses root causes, not just symptoms</li>
+          <li>Promotes accountability and systemic change</li>
+          <li>Universal applicability — domestic and international</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ Critiques</h4><ul>
+          <li>State capacity may be too weak to fulfill duties</li>
+          <li>Rights-claiming requires political mobilization</li>
+          <li>"Smart economics" can co-opt gender equality for market ends</li>
+          <li>MDGs/SDGs may reinforce rather than challenge structural inequality</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item" id="mod13">
+    <div class="acc-hdr" onclick="toggleAcc(this)">MOD 13 · Good Governance &amp; Collective Action <span class="arr">▼</span></div>
+    <div class="acc-body">
+      <p style="font-size:.9em;color:var(--muted);margin-bottom:8px;"><strong>Key Authors:</strong> Jean-Paul Faguet · Rita Abrahamsen · Elinor Ostrom · Garrett Hardin</p>
+      <div class="dauca">
+        <div class="db d1"><h4>📌 DEFINE — Good Governance</h4><ul>
+          <li>Fukuyama: A government's ability to make/enforce rules and deliver services</li>
+          <li><strong>3 UN Principles:</strong> Effectiveness · Accountability · Inclusiveness</li>
+          <li>Decentralization (Faguet): Local governance can improve accountability and service delivery</li>
+          <li>Abrahamsen: "Good Governance" discourse can legitimize Western intervention</li>
+        </ul></div>
+        <div class="db d2"><h4>🏛 Hardin vs. Ostrom — The Commons Debate</h4><ul>
+          <li><strong>Hardin (1968):</strong> Shared resources inevitably depleted without privatization or central control ("Tragedy of the Commons")</li>
+          <li><strong>Ostrom (2000):</strong> Communities CAN sustainably self-govern commons through clear rules, monitoring, and sanctions</li>
+          <li>Ostrom won the Nobel Prize — empirically disproved Hardin</li>
+          <li>Key: Institutional design matters more than ownership type</li>
+        </ul></div>
+        <div class="db d3"><h4>✅ Strengths</h4><ul>
+          <li>Ostrom shows community governance can succeed</li>
+          <li>Decentralization brings decision-making closer to people</li>
+          <li>Accountability mechanisms reduce corruption</li>
+        </ul></div>
+        <div class="db d4"><h4>❌ Critiques</h4><ul>
+          <li>Abrahamsen: "Good Governance" as Western conditionality</li>
+          <li>Decentralization can reinforce local elite power</li>
+          <li>Ostrom's conditions don't always exist in practice</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== READINGS ===== -->
+<div id="readings" class="section">
+  <p class="sec-title">📚 Reading Summaries by Module</p>
+  <div class="mod-tabs">
+    <button class="mod-tab active" onclick="showRd('r4',this)">MOD 4 · Modernization</button>
+    <button class="mod-tab" onclick="showRd('r5',this)">MOD 5 · Dependency</button>
+    <button class="mod-tab" onclick="showRd('r6',this)">MOD 6 · SAPs</button>
+    <button class="mod-tab" onclick="showRd('r7',this)">MOD 7 · Capabilities</button>
+    <button class="mod-tab" onclick="showRd('r8',this)">MOD 8 · Post-Dev</button>
+    <button class="mod-tab" onclick="showRd('r9',this)">MOD 9 · Participatory</button>
+    <button class="mod-tab" onclick="showRd('r11',this)">MOD 11 · HR &amp; Gender</button>
+    <button class="mod-tab" onclick="showRd('r12',this)">MOD 12 · New Agenda</button>
+    <button class="mod-tab" onclick="showRd('r13',this)">MOD 13 · Governance</button>
+  </div>
+
+  <div id="r4" class="rd-sec active">
+    <div class="rd-item"><h4>📄 Rostow (1998) — "The Five Stages of Growth"</h4>
+      <p>Rostow's foundational modernization text argues all societies pass through five linear stages from traditional society to mass consumption. Capital accumulation and technology adoption trigger economic "take-off." Development follows a single Western-defined path available to all nations.</p>
+      <div style="margin-top:8px;"><span class="tag">5 Stages</span><span class="tag">Take-Off</span><span class="tag">Capital Accumulation</span><span class="tag">Linear Development</span><span class="tag">Modernization</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Midgeley (1997) — "The Field of International Social Welfare"</h4>
+      <p>Midgeley maps the field of international social welfare, arguing that social welfare institutions are the primary vehicle through which societies assure a minimum standard of living. He positions social development as distinct from — but linked to — economic development, emphasizing community participation and institutional capacity.</p>
+      <div style="margin-top:8px;"><span class="tag">Social Welfare</span><span class="tag">Social Development</span><span class="tag">International Context</span><span class="tag">Community</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Sahlins (1972) — "Stone Age Economics" (excerpt)</h4>
+      <p>Sahlins challenges modernization's assumption of universal scarcity by arguing hunter-gatherer societies were the "Original Affluent Society" — they met all needs with minimal work and had abundant leisure time. This inverts the idea that poverty is a pre-modern condition.</p>
+      <div style="margin-top:8px;"><span class="tag">Original Affluent Society</span><span class="tag">Scarcity Myth</span><span class="tag">Pre-capitalist</span><span class="tag">Anthropology</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Carneiro (1970) — "A Theory of the Origin of the State"</h4>
+      <p>Carneiro's circumscription theory argues that political complexity and state formation arise where agricultural surplus is produced in geographically constrained environments, enabling elite formation and hierarchy. Challenges purely linear modernization narratives.</p>
+      <div style="margin-top:8px;"><span class="tag">Circumscription Theory</span><span class="tag">State Formation</span><span class="tag">Agricultural Surplus</span><span class="tag">Political Complexity</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Rist (1997) — "The History of Development" (Ch. 7)</h4>
+      <p>Rist traces development as a post-WWII ideological construct rooted in Western history. He shows how development emerged as a global faith system — replacing religion as the dominant civilizational narrative — and how the language of development naturalizes Western dominance.</p>
+      <div style="margin-top:8px;"><span class="tag">Development History</span><span class="tag">Post-WWII</span><span class="tag">Ideology</span><span class="tag">Western Discourse</span></div>
+    </div>
+  </div>
+
+  <div id="r5" class="rd-sec">
+    <div class="rd-item"><h4>📄 Dos Santos (1998) — "The Structure of Dependence"</h4>
+      <p>Dos Santos defines dependence as a condition where some countries' economies are conditioned by the development of others. Latin American economies are locked into primary commodity exports, creating structural dependency. Development of the core actively underdevelops the periphery — it is not a neutral relationship.</p>
+      <div style="margin-top:8px;"><span class="tag">Structural Dependency</span><span class="tag">Latin America</span><span class="tag">Unequal Exchange</span><span class="tag">Core-Periphery</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Chirot &amp; Hall (1982) — "World-System Theory"</h4>
+      <p>Reviews world-systems theory as a framework for understanding global inequality. The core extracts surplus from the periphery through unequal exchange; the semi-periphery buffers tensions. Historical capitalism is the organizing logic. Challenges both modernization and dependency for being too static.</p>
+      <div style="margin-top:8px;"><span class="tag">World-Systems</span><span class="tag">Core/Periphery/Semi-Periphery</span><span class="tag">Wallerstein</span><span class="tag">Global Capitalism</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Wolf (1982) — Ch. 5 &amp; 6: "Europe and the People Without History"</h4>
+      <p>Wolf examines how peasant and indigenous communities worldwide were integrated into global capitalism through force, trade, and colonialism. Chapters 5–6 show how the expansion of European capitalism restructured non-Western societies, creating the conditions for today's global inequality.</p>
+      <div style="margin-top:8px;"><span class="tag">Peasants</span><span class="tag">Colonialism</span><span class="tag">Global Capitalism</span><span class="tag">Historical Political Economy</span></div>
+    </div>
+  </div>
+
+  <div id="r6" class="rd-sec">
+    <div class="rd-item"><h4>📄 Stiglitz (2003) — "Globalization and Its Discontents" (Ch. 3)</h4>
+      <p>Nobel laureate Stiglitz critiques IMF structural adjustment policies as ideologically driven by free-market dogma rather than evidence. SAPs imposed austerity, privatization, and trade liberalization on developing countries, often worsening poverty and inequality. He advocates for a more nuanced, context-sensitive approach.</p>
+      <div style="margin-top:8px;"><span class="tag">IMF Critique</span><span class="tag">Structural Adjustment</span><span class="tag">Austerity</span><span class="tag">Globalization</span><span class="tag">Inequality</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Riddell (1992) — "Things Fall Apart Again: SAPs in Sub-Saharan Africa"</h4>
+      <p>Riddell documents the devastating effects of structural adjustment on Sub-Saharan Africa. Countries that implemented SAPs experienced increased poverty, eroded social services, and slower growth than the pre-SAP period. Argues SAPs ignored social dimensions and imposed one-size-fits-all solutions.</p>
+      <div style="margin-top:8px;"><span class="tag">Sub-Saharan Africa</span><span class="tag">SAP Failure</span><span class="tag">Social Services</span><span class="tag">Conditionality</span></div>
+    </div>
+  </div>
+
+  <div id="r7" class="rd-sec">
+    <div class="rd-item"><h4>📄 Sen (1999) — "Development as Freedom" (Intro &amp; Ch. 1)</h4>
+      <p>Sen's landmark argument redefines development as the expansion of substantive freedoms rather than economic growth alone. Five instrumental freedoms — economic, political, social, transparency, and security — are both ends and means of development. Unfreedoms (poverty, tyranny, poor health) are the real enemies of development.</p>
+      <div style="margin-top:8px;"><span class="tag">5 Real Freedoms</span><span class="tag">Capabilities</span><span class="tag">Agency</span><span class="tag">Human Development</span><span class="tag">Unfreedoms</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Easterly, Ritzen &amp; Woolcock (2006) — "Social Cohesion, Institutions, and Growth"</h4>
+      <p>Argues that social cohesion — the quality of relationships and norms within a society — is a critical but underappreciated driver of economic growth and institutional quality. Countries with high social cohesion build better institutions, which in turn promote sustained development.</p>
+      <div style="margin-top:8px;"><span class="tag">Social Cohesion</span><span class="tag">Institutions</span><span class="tag">Economic Growth</span><span class="tag">Trust</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Kabeer (2005) — "Gender Equality and Women's Empowerment"</h4>
+      <p>Critically analyzes the third MDG on gender equality, arguing it is framed too narrowly. True empowerment requires agency — the ability to make meaningful choices. Distinguishes between women's empowerment (transformative) and efficiency-focused approaches that instrumentalize women.</p>
+      <div style="margin-top:8px;"><span class="tag">Empowerment</span><span class="tag">Agency</span><span class="tag">MDG 3</span><span class="tag">Gender Equality</span><span class="tag">Choice</span></div>
+    </div>
+  </div>
+
+  <div id="r8" class="rd-sec">
+    <div class="rd-item"><h4>📄 Escobar (1995) — "Encountering Development" (Ch. 1 &amp; 2)</h4>
+      <p>Ch. 1: Escobar argues development is a post-WWII discourse that invented the "Third World" as a problem requiring Western solutions, creating a regime of representation that justified intervention. Ch. 2: Traces how development institutions, expertise, and knowledge systems maintain power over the Global South.</p>
+      <div style="margin-top:8px;"><span class="tag">Development Discourse</span><span class="tag">Third World</span><span class="tag">Post-Structuralism</span><span class="tag">Power/Knowledge</span><span class="tag">Foucault</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Ferguson &amp; Lohmann (1994) — "The Anti-Politics Machine"</h4>
+      <p>Case study of a failed development project in Lesotho shows how development apparatus systematically depoliticizes poverty — converting structural political problems into technical ones. This "anti-politics machine" expands bureaucratic state power while rendering inequality invisible.</p>
+      <div style="margin-top:8px;"><span class="tag">Anti-Politics Machine</span><span class="tag">Depoliticization</span><span class="tag">Lesotho Case</span><span class="tag">Bureaucratic Power</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Blaikie (2000) — "Development, Post, Anti, and Populist"</h4>
+      <p>Reviews and critiques post-development, anti-development, and populist development approaches. Blaikie argues that while post-development offers important critiques of power and knowledge, it risks romanticizing local communities and neglecting material conditions of poverty.</p>
+      <div style="margin-top:8px;"><span class="tag">Post-Development Critique</span><span class="tag">Political Ecology</span><span class="tag">Anti-Development</span><span class="tag">Local Agency</span></div>
+    </div>
+  </div>
+
+  <div id="r9" class="rd-sec">
+    <div class="rd-item"><h4>📄 Chambers (2017) — "Can We Know Better?" (Ch. 5 &amp; 6)</h4>
+      <p>Ch. 5: Chambers advocates for reversing development hierarchies — putting the last first. Local knowledge, PRA methods, and community-led appraisals are more accurate than top-down expert knowledge. Ch. 6: Power dynamics in development must be made visible; facilitators must practice reflexivity and humility.</p>
+      <div style="margin-top:8px;"><span class="tag">PRA</span><span class="tag">Local Knowledge</span><span class="tag">Reflexivity</span><span class="tag">Putting Last First</span><span class="tag">Facilitator Role</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Kapoor (2005) — "Participatory Development, Complicity and Desire"</h4>
+      <p>Kapoor applies Spivak and Lacan to critique participatory development. Despite rhetoric of inclusion, power imbalances persist: facilitators often manipulate processes, elite capture is common, and the "desire" for participation can reinforce rather than challenge existing hierarchies.</p>
+      <div style="margin-top:8px;"><span class="tag">Elite Capture</span><span class="tag">Power Imbalance</span><span class="tag">Spivak</span><span class="tag">Participatory Critique</span><span class="tag">Complicity</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Agarwal (2001) — "Participatory Exclusions, Community Forestry &amp; Gender"</h4>
+      <p>Empirical study of community forestry in South Asia finds that women are systematically excluded from participation despite rhetoric of community involvement. Develops a conceptual framework of "participatory exclusions" — formal inclusion that masks substantive exclusion from decision-making.</p>
+      <div style="margin-top:8px;"><span class="tag">Participatory Exclusions</span><span class="tag">Gender</span><span class="tag">Community Forestry</span><span class="tag">South Asia</span><span class="tag">Women's Voice</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Van Holstein (2018) — "Participatory Planning in Contexts of Inequality" (Colombia)</h4>
+      <p>Qualitative study of urban renewal in marginalized Colombian neighborhoods reveals how participatory planning processes can reinforce rather than resolve structural inequalities. Formal participation does not guarantee substantive influence for disadvantaged groups.</p>
+      <div style="margin-top:8px;"><span class="tag">Urban Renewal</span><span class="tag">Colombia</span><span class="tag">Structural Inequality</span><span class="tag">Planning Theory</span></div>
+    </div>
+  </div>
+
+  <div id="r11" class="rd-sec">
+    <div class="rd-item"><h4>📄 Gauri &amp; Gloppen (2012) — "Human Rights-Based Approaches to Development"</h4>
+      <p>Reviews evidence on HRBA in development practice. Finds that rights-based approaches shift focus from charity to accountability, but effectiveness depends on strong civil society, legal institutions, and political will. Social litigation can be a powerful HRBA tool.</p>
+      <div style="margin-top:8px;"><span class="tag">HRBA</span><span class="tag">Social Litigation</span><span class="tag">Accountability</span><span class="tag">Civil Society</span><span class="tag">World Bank</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Chant &amp; Sweetman (2012) — "Fixing Women or Fixing the World?"</h4>
+      <p>Critiques the "smart economics" approach to gender in development (e.g., Girl Effect, Women's empowerment as poverty reduction tool). This approach instrumentalizes women for efficiency goals rather than addressing structural gender inequality. True gender equality requires transformative change, not just targeting women.</p>
+      <div style="margin-top:8px;"><span class="tag">Smart Economics</span><span class="tag">Girl Effect</span><span class="tag">Instrumentalization</span><span class="tag">Structural Inequality</span><span class="tag">Gender &amp; Dev</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Leach et al. (1999) — "Gender, Environment and Sustainability"</h4>
+      <p>Explores how gender relations shape environmental management and how environmental change differently affects men and women. Argues for gender-sensitive approaches to natural resource governance that recognize women's distinct roles, knowledge, and vulnerabilities.</p>
+      <div style="margin-top:8px;"><span class="tag">Gender &amp; Environment</span><span class="tag">Natural Resources</span><span class="tag">Sustainability</span><span class="tag">Social Differentiation</span></div>
+    </div>
+  </div>
+
+  <div id="r12" class="rd-sec">
+    <div class="rd-item"><h4>📄 Roy (2010) — "Poverty Capital" (Ch. 1)</h4>
+      <p>Roy examines how microfinance became the dominant development paradigm — a form of "poverty capital" that treats the poor as a new market frontier. Grameen Bank and similar institutions are analyzed as part of a broader neoliberal development agenda that financializes poverty reduction.</p>
+      <div style="margin-top:8px;"><span class="tag">Microfinance</span><span class="tag">Poverty Capital</span><span class="tag">Grameen Bank</span><span class="tag">Neoliberal Development</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Banks &amp; Hulme (2012) — "The Role of NGOs and Civil Society"</h4>
+      <p>Reviews the expanding role of NGOs and civil society in development. As states retreat under neoliberalism, NGOs fill service delivery gaps but also risk becoming depoliticized service providers rather than advocates for structural change. Civil society is a contested and complex arena.</p>
+      <div style="margin-top:8px;"><span class="tag">NGOs</span><span class="tag">Civil Society</span><span class="tag">Service Delivery</span><span class="tag">Advocacy</span><span class="tag">Depoliticization</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Ponte &amp; Richey (2014) — "Buying into Development? Brand Aid"</h4>
+      <p>Analyzes "Brand Aid" — cause-related marketing where brands (e.g., Product RED) link consumption to development outcomes. This commodifies compassion and development, raises questions about who benefits, and can depoliticize structural causes of poverty while generating profit.</p>
+      <div style="margin-top:8px;"><span class="tag">Brand Aid</span><span class="tag">Cause-Related Marketing</span><span class="tag">Product RED</span><span class="tag">Commodification</span><span class="tag">Compassion Economy</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Brown (2008) — Microfinance &amp; Development</h4>
+      <p>Evaluates microfinance as a poverty reduction intervention, questioning assumptions about poor people as natural entrepreneurs. Reviews evidence on microfinance impact and raises concerns about over-indebtedness, mission drift in MFIs, and whether microfinance addresses root causes of poverty.</p>
+      <div style="margin-top:8px;"><span class="tag">Microfinance</span><span class="tag">Impact Evaluation</span><span class="tag">Over-indebtedness</span><span class="tag">Poverty Reduction</span></div>
+    </div>
+  </div>
+
+  <div id="r13" class="rd-sec">
+    <div class="rd-item"><h4>📄 Faguet (2014) — "Decentralization and Governance"</h4>
+      <p>Reviews evidence that decentralization can improve development outcomes by bringing decision-making closer to citizens — but only under specific conditions: local capacity, clear accountability mechanisms, and fiscal resources. Bolivia case study shows decentralization improved health and education outcomes.</p>
+      <div style="margin-top:8px;"><span class="tag">Decentralization</span><span class="tag">Local Governance</span><span class="tag">Accountability</span><span class="tag">Bolivia</span><span class="tag">Service Delivery</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Abrahamsen (2000) — "The Seductiveness of Good Governance" (Ch. 3)</h4>
+      <p>Argues that the "good governance" agenda promoted by donors is seductive but problematic — it legitimizes conditionality and Western intervention under neutral-sounding language. Good governance discourse can undermine sovereignty while presenting itself as technical and apolitical.</p>
+      <div style="margin-top:8px;"><span class="tag">Good Governance Critique</span><span class="tag">Conditionality</span><span class="tag">Sovereignty</span><span class="tag">Donor Agenda</span><span class="tag">Discourse</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Ostrom (2000) — "Collective Action and the Evolution of Social Norms"</h4>
+      <p>Ostrom shows that communities develop social norms and institutions that allow sustainable management of shared resources — directly challenging Hardin's "Tragedy of the Commons." Key conditions: clear boundaries, local rules, monitoring, sanctions, conflict resolution, and external recognition.</p>
+      <div style="margin-top:8px;"><span class="tag">Commons Governance</span><span class="tag">Social Norms</span><span class="tag">Collective Action</span><span class="tag">Institutions</span><span class="tag">Nobel Prize</span></div>
+    </div>
+    <div class="rd-item"><h4>📄 Hardin (1968) — "The Tragedy of the Commons"</h4>
+      <p>Seminal article arguing that individuals acting in self-interest will inevitably deplete shared resources. Without privatization or central control, commons are doomed. Highly influential in resource management policy — but empirically challenged by Ostrom and others.</p>
+      <div style="margin-top:8px;"><span class="tag">Tragedy of the Commons</span><span class="tag">Self-Interest</span><span class="tag">Resource Depletion</span><span class="tag">Privatization</span></div>
+    </div>
+  </div>
+</div>
+<!-- ===== FLASHCARDS ===== -->
+<div id="flashcards" class="section">
+  <p class="sec-title">🃏 Flashcards — Click to Flip</p>
+  <div class="fc-ctrl">
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-navy" onclick="prevCard()">◀ Prev</button>
+      <button class="btn btn-navy" onclick="nextCard()">Next ▶</button>
+    </div>
+    <span class="fc-prog" id="fc-prog">Card 1 of 40</span>
+    <button class="btn btn-gold" onclick="shuffleCards()">🔀 Shuffle</button>
+  </div>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="fc-bar" style="width:2.5%"></div></div>
+  <div class="fc-wrap" onclick="flipCard()">
+    <div class="fc-inner" id="fc-inner">
+      <div class="fc-front"><h3 id="fc-q">Loading...</h3><p>Click to reveal answer</p></div>
+      <div class="fc-back"><p id="fc-a"></p></div>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:.85em;margin-top:-10px;">Tap the card to flip • Use arrows to navigate</p>
+</div>
+<!-- ===== QUIZ ===== -->
+<div id="quiz" class="section">
+  <p class="sec-title">❓ Practice Quiz</p>
+  <div class="quiz-hdr">
+    <div class="quiz-sel">
+      <label style="font-size:.9em;color:var(--navy);font-weight:bold;margin-right:8px;">Filter by Module:</label>
+      <select id="quiz-mod" onchange="loadQuiz()">
+        <option value="all">All Modules</option>
+        <option value="4">MOD 4 — Modernization</option>
+        <option value="5">MOD 5 — Dependency &amp; World Systems</option>
+        <option value="6">MOD 6 — Structural Adjustment</option>
+        <option value="7">MOD 7 — Capabilities</option>
+        <option value="8">MOD 8 — Post-Development</option>
+        <option value="9">MOD 9 — Participatory Dev.</option>
+        <option value="10">MOD 10 — TOC &amp; Logic Models</option>
+        <option value="11">MOD 11 — Human Rights &amp; Gender</option>
+        <option value="13">MOD 13 — Good Governance</option>
+      </select>
+    </div>
+    <span class="score-pill" id="quiz-score">Score: 0 / 0</span>
+  </div>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="quiz-bar" style="width:0%"></div></div>
+  <div id="quiz-area"></div>
+</div>
+
+<!-- ===== KAHOOT ===== -->
+<div id="kahoot" class="section">
+  <p class="sec-title">🎮 Kahoot-Style Quiz</p>
+  <div class="kh-wrap">
+    <div class="kh-hdr"><h2>🎮 ISED KAHOOT!</h2><p style="font-size:.85em;color:rgba(255,255,255,.8);">15 questions · Timed · International Development Theory</p></div>
+    <div id="kh-area">
+      <div class="kh-start">
+        <div class="kh-logo">kahoot!</div>
+        <p style="color:var(--muted);margin-bottom:22px;">Test your ISED theory knowledge in this fast-paced game!</p>
+        <button class="btn btn-gold" style="font-size:1.1em;padding:14px 36px;" onclick="startKahoot()">▶ Start Game</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== COMPARE ===== -->
+<div id="compare" class="section">
+  <p class="sec-title">⚖️ Theory Comparisons</p>
+  <div class="cmp-tabs">
+    <button class="cmp-tab active" onclick="showCmp('c1',this)">Modernization vs Dependency</button>
+    <button class="cmp-tab" onclick="showCmp('c2',this)">TOC vs Logic Model</button>
+    <button class="cmp-tab" onclick="showCmp('c3',this)">Hardin vs Ostrom</button>
+    <button class="cmp-tab" onclick="showCmp('c4',this)">Post-Dev vs Participatory</button>
+    <button class="cmp-tab" onclick="showCmp('c5',this)">Needs-Based vs HRBA</button>
+    <button class="cmp-tab" onclick="showCmp('c6',this)">All 9 Theories at a Glance</button>
+  </div>
+
+  <div id="c1" class="cmp-sec active">
+    <div class="card"><h2>Modernization Theory vs. Dependency Theory <span style="font-size:.7em;color:var(--muted)">(Assignment 1 Focus)</span></h2>
+    <table class="cmp-table">
+      <tr><th class="th-cat">Category</th><th>🔵 Modernization Theory</th><th>🔴 Dependency Theory</th></tr>
+      <tr><td><strong>Origin</strong></td><td>Western (USA/Europe), post-WWII, 1950s</td><td>Global South (Latin America), 1950s–60s</td></tr>
+      <tr><td><strong>View of History</strong></td><td>Linear progress from traditional → modern</td><td>History of exploitation &amp; colonial extraction</td></tr>
+      <tr><td><strong>Economic Growth</strong></td><td>NOT zero-sum — all countries can grow</td><td>ZERO-SUM — Core gains at Periphery's expense</td></tr>
+      <tr><td><strong>Free Trade</strong></td><td>Mutually beneficial; basis for development</td><td>Controlled by Core monopolies; unequal exchange</td></tr>
+      <tr><td><strong>Comparative Advantage</strong></td><td>Basis for trade; encourages specialization</td><td>Locks Periphery into primary commodity exports</td></tr>
+      <tr><td><strong>Protectionism</strong></td><td>Bad — limits trade; local industry inefficient</td><td>Needed — protects infant industries in poor countries</td></tr>
+      <tr><td><strong>Cause of Underdevelopment</strong></td><td>Internal: lack of capital, tech, modern values</td><td>External: exploitation by Core, colonial legacy</td></tr>
+      <tr><td><strong>Role of the West</strong></td><td>Model to follow; source of aid and investment</td><td>Exploiter; the obstacle to Periphery development</td></tr>
+      <tr><td><strong>Solution</strong></td><td>Modernize along Western path; capital/tech transfer</td><td>Delinking, South-South cooperation, protectionism</td></tr>
+      <tr><td><strong>Inequality</strong></td><td>Temporary; will be resolved through growth</td><td>Structural; built into the global system</td></tr>
+      <tr><td><strong>Evolution</strong></td><td>Natural, progressive, universal path upward</td><td>Blocked by Core; path distorted by exploitation</td></tr>
+      <tr><td><strong>Key Authors</strong></td><td>Rostow, Midgeley, Carneiro</td><td>Dos Santos, Wallerstein, Prebisch, Rist, Wolf</td></tr>
+    </table>
+    <div style="background:#fff8e1;border-left:4px solid var(--gold);padding:13px;border-radius:0 8px 8px 0;margin-top:14px;font-size:.88em;">
+      <strong>📝 Assignment 1 Tip:</strong> Your paper must use the following terms: <em>evolution, history, inequality, growth, trade,</em> and <em>zero-sum game</em>. Use this table to find where each term fits naturally in each theory's worldview.
+    </div></div>
+  </div>
+
+  <div id="c2" class="cmp-sec">
+    <div class="card"><h2>Theory of Change (TOC) vs. Logic Model</h2>
+    <table class="cmp-table">
+      <tr><th class="th-cat">Category</th><th>🔵 Theory of Change (TOC)</th><th>🔴 Logic Model</th></tr>
+      <tr><td><strong>Scope</strong></td><td>Broad and conceptual</td><td>Narrow and operational</td></tr>
+      <tr><td><strong>Core Question</strong></td><td>"WHY would this work?"</td><td>"HOW will this work?"</td></tr>
+      <tr><td><strong>Format</strong></td><td>Map / flow diagram / narrative</td><td>Table (Inputs→Activities→Outputs→Outcomes→Goal)</td></tr>
+      <tr><td><strong>Key Feature</strong></td><td>Makes assumptions EXPLICIT; if-then logic</td><td>Sequential, linear input-to-output pathway</td></tr>
+      <tr><td><strong>USAID Components</strong></td><td>Context · Outcomes · Leverage Points · Interventions · Assumptions</td><td>Inputs · Activities · Outputs · Outcomes · Goal + Indicators</td></tr>
+      <tr><td><strong>Indicators</strong></td><td>Outcome-focused; linked to leverage points</td><td>At every level; must be QQT (Quantity, Quality, Time)</td></tr>
+      <tr><td><strong>Best Used For</strong></td><td>Strategic planning; understanding causal pathways</td><td>Program design; M&amp;E; grant reporting</td></tr>
+      <tr><td><strong>Relationship</strong></td><td>TOC is the foundation that informs the Logic Model</td><td>Logic Model operationalizes the TOC</td></tr>
+    </table></div>
+  </div>
+
+  <div id="c3" class="cmp-sec">
+    <div class="card"><h2>Hardin (1968) vs. Ostrom (2000) — The Commons Debate</h2>
+    <table class="cmp-table">
+      <tr><th class="th-cat">Category</th><th>🔴 Hardin — Tragedy of the Commons</th><th>🔵 Ostrom — Governing the Commons</th></tr>
+      <tr><td><strong>Core Argument</strong></td><td>Shared resources inevitably get depleted by self-interested individuals</td><td>Communities can sustainably self-govern shared resources</td></tr>
+      <tr><td><strong>Solution</strong></td><td>Privatize OR impose central government control</td><td>Design good local institutions with rules, monitoring &amp; sanctions</td></tr>
+      <tr><td><strong>View of Communities</strong></td><td>Cannot self-regulate; inherently destructive</td><td>Capable of self-governance under the right conditions</td></tr>
+      <tr><td><strong>Type of Argument</strong></td><td>Theoretical model; mathematical logic</td><td>Empirical — hundreds of real case studies worldwide</td></tr>
+      <tr><td><strong>Policy Implication</strong></td><td>Remove commons; impose external authority</td><td>Invest in institutional design; support community governance</td></tr>
+      <tr><td><strong>Legacy</strong></td><td>Hugely influential; cited to justify privatization of natural resources</td><td>Ostrom won Nobel Prize in Economics (2009); empirically refuted Hardin</td></tr>
+      <tr><td><strong>Key Conditions (Ostrom)</strong></td><td>—</td><td>Clear boundaries · Local rules · Monitoring · Sanctions · Conflict resolution · State recognition</td></tr>
+    </table></div>
+  </div>
+
+  <div id="c4" class="cmp-sec">
+    <div class="card"><h2>Post-Development vs. Participatory Development</h2>
+    <table class="cmp-table">
+      <tr><th class="th-cat">Category</th><th>🔴 Post-Development</th><th>🔵 Participatory Development</th></tr>
+      <tr><td><strong>Origin</strong></td><td>Post-structuralism / Post-modernism (1980s–90s)</td><td>Reaction to top-down development failures (1970s–80s)</td></tr>
+      <tr><td><strong>Core Critique</strong></td><td>Development itself is Western imperialism / a discourse of control</td><td>Development ignores local knowledge and community ownership</td></tr>
+      <tr><td><strong>Stance on Development</strong></td><td>Radical rejection — "development" should be abandoned</td><td>Reform from within — make development more inclusive</td></tr>
+      <tr><td><strong>Role of Local Knowledge</strong></td><td>Only local knowledge is valid; Western knowledge is oppressive</td><td>Local knowledge is prioritized alongside other evidence</td></tr>
+      <tr><td><strong>Scale</strong></td><td>Community-scale; deeply skeptical of global systems</td><td>Can scale if designed well (though scaling is a challenge)</td></tr>
+      <tr><td><strong>Key Authors</strong></td><td>Escobar, Ferguson, Blaikie</td><td>Chambers, Kapoor, Agarwal, Van Holstein</td></tr>
+      <tr><td><strong>Key Tension</strong></td><td>Romanticizes local communities; ignores material poverty</td><td>Participatory processes can be captured by elites</td></tr>
+    </table></div>
+  </div>
+
+  <div id="c5" class="cmp-sec">
+    <div class="card"><h2>Needs-Based Approach vs. Human Rights-Based Approach (HRBA)</h2>
+    <table class="cmp-table">
+      <tr><th class="th-cat">Category</th><th>🔴 Needs-Based Approach</th><th>🔵 Human Rights-Based Approach (HRBA)</th></tr>
+      <tr><td><strong>Core Frame</strong></td><td>People have needs that must be met by providers</td><td>People have rights they can claim from duty bearers</td></tr>
+      <tr><td><strong>People Are...</strong></td><td>Recipients / Beneficiaries / Clients</td><td>Rights-Holders</td></tr>
+      <tr><td><strong>State Is...</strong></td><td>Service provider (optional)</td><td>Duty-Bearer (obligated)</td></tr>
+      <tr><td><strong>Goal</strong></td><td>Service delivery; alleviating immediate suffering</td><td>Systemic change; accountability; structural transformation</td></tr>
+      <tr><td><strong>Legal Foundation</strong></td><td>Charity; goodwill; donor preferences</td><td>International human rights law (UNDHR, CEDAW, CRC, etc.)</td></tr>
+      <tr><td><strong>Power Dynamics</strong></td><td>Provider holds power; recipient is passive</td><td>Rights-holder is empowered to claim; accountability flows upward</td></tr>
+      <tr><td><strong>Sustainability</strong></td><td>Dependent on donor goodwill</td><td>Legally enforceable; embedded in institutions</td></tr>
+    </table></div>
+  </div>
+
+  <div id="c6" class="cmp-sec">
+    <div class="card"><h2>All 9 Theories at a Glance</h2>
+    <table class="cmp-table">
+      <tr><th>Theory</th><th>Era</th><th>Core Idea</th><th>Key Author(s)</th><th>Growth View</th></tr>
+      <tr><td><strong>Modernization</strong></td><td>1950s–60s</td><td>Linear path from traditional → modern</td><td>Rostow, Midgeley</td><td>Not zero-sum</td></tr>
+      <tr><td><strong>Dependency</strong></td><td>1950s–60s</td><td>Core exploits Periphery; underdevelopment is structural</td><td>Dos Santos, Prebisch</td><td>Zero-sum</td></tr>
+      <tr><td><strong>World Systems</strong></td><td>1970s</td><td>Global capitalism = Core/Semi-Periphery/Periphery hierarchy</td><td>Wallerstein</td><td>Zero-sum</td></tr>
+      <tr><td><strong>Neoliberalism/SAPs</strong></td><td>1980s</td><td>Free markets, privatization, austerity = development</td><td>IMF/WB/Washington Consensus</td><td>Not zero-sum</td></tr>
+      <tr><td><strong>Capabilities</strong></td><td>1990s</td><td>Development = expansion of freedoms and capabilities</td><td>Sen, Haq</td><td>Quality matters</td></tr>
+      <tr><td><strong>Post-Development</strong></td><td>1990s</td><td>Development is a Western discourse; reject it</td><td>Escobar, Ferguson</td><td>Questions growth</td></tr>
+      <tr><td><strong>Participatory Dev.</strong></td><td>1980s–90s</td><td>Local ownership and knowledge are key to success</td><td>Chambers, Kapoor</td><td>People-centered</td></tr>
+      <tr><td><strong>HRBA</strong></td><td>1990s–2000s</td><td>Development as rights-claiming, not needs-meeting</td><td>Gauri &amp; Gloppen</td><td>Rights-based</td></tr>
+      <tr><td><strong>Good Governance</strong></td><td>1990s–2000s</td><td>Effective, accountable, inclusive institutions enable development</td><td>Faguet, Ostrom</td><td>Institutional</td></tr>
+    </table></div>
+  </div>
+</div>
+<!-- ===== ASSIGNMENTS ===== -->
+<div id="assignments" class="section">
+  <p class="sec-title">📝 Assignment Guides</p>
+
+  <!-- Assignment 1 -->
+  <div class="asgn-hdr"><h3>Assignment 1 — Compare &amp; Contrast Paper</h3><div class="pts">📅 Due: Friday, March 20 · 20 Points · 3–4 double-spaced pages</div></div>
+  <div class="asgn-body">
+    <p style="font-size:.9em;margin-bottom:14px;"><strong>Prompt:</strong> Compare and contrast Modernization Theory and Dependency Theory. Include: <em>evolution, history, inequality, growth, trade,</em> and <em>zero-sum game</em>.</p>
+    <div class="grid2">
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📋 Step-by-Step Checklist</h4>
+        <ul class="chk">
+          <li>Read/review Rostow, Midgeley (Modernization) and Dos Santos, Chirot &amp; Hall (Dependency)</li>
+          <li>Define each theory clearly in your own words</li>
+          <li>Identify similarities between the two theories</li>
+          <li>Identify key differences (use the Compare tab!)</li>
+          <li>Incorporate all 6 required terms naturally in your analysis</li>
+          <li>Draw on course readings, lectures, and discussions for support</li>
+          <li>Use correct citation format (ASA or APA — confirm with instructor)</li>
+          <li>Proofread: grammar, spelling, clarity, organization</li>
+          <li>Do NOT exceed 4 double-spaced pages (title page + references not counted)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📐 Suggested Paper Outline</h4>
+        <div class="outline">
+          <ol>
+            <li><strong>Introduction</strong> (½ page) — Hook, define both theories briefly, thesis statement on key similarities/differences</li>
+            <li><strong>Modernization Theory</strong> (¾ page) — Origins, core ideas, Rostow's stages, strengths</li>
+            <li><strong>Dependency Theory</strong> (¾ page) — Origins, core ideas, zero-sum game, Core/Periphery, strengths</li>
+            <li><strong>Comparison</strong> (1 page) — Similarities AND differences using required terms</li>
+            <li><strong>Critique &amp; Implications</strong> (½ page) — Weaknesses of each; what this means for practice</li>
+            <li><strong>Conclusion</strong> (¼ page) — Synthesis, so what?</li>
+          </ol>
+        </div>
+        <div style="background:#fff8e1;border-left:4px solid var(--gold);padding:12px;margin-top:12px;border-radius:0 8px 8px 0;font-size:.85em;">
+          <strong>🔑 Required Terms Placement Guide:</strong><br>
+          • <em>Evolution</em> — Mod: natural linear evolution; Dep: evolution blocked by exploitation<br>
+          • <em>History</em> — Mod: Western history as universal model; Dep: history of colonialism<br>
+          • <em>Inequality</em> — Mod: temporary, resolved by growth; Dep: structural &amp; permanent<br>
+          • <em>Growth</em> — Mod: non-zero-sum; Dep: zero-sum<br>
+          • <em>Trade</em> — Mod: mutually beneficial; Dep: unequal, controlled by Core<br>
+          • <em>Zero-sum game</em> — ONLY in Dependency Theory
+        </div>
+      </div>
+    </div>
+    <h4 style="color:var(--navy);margin:16px 0 10px;">🎯 Grading Rubric</h4>
+    <div class="rub-row"><div class="rub-c">Demonstrates understanding of each theory</div><div class="rub-p">~5 pts</div></div>
+    <div class="rub-row"><div class="rub-c">Draws comparisons (similarities) AND contrasts (differences)</div><div class="rub-p">~5 pts</div></div>
+    <div class="rub-row"><div class="rub-c">Correct use of all 6 required terms</div><div class="rub-p">~4 pts</div></div>
+    <div class="rub-row"><div class="rub-c">Clearly written &amp; organized; correct grammar &amp; spelling</div><div class="rub-p">~3 pts</div></div>
+    <div class="rub-row"><div class="rub-c">Draws on course readings, lectures &amp; discussions; correct citations</div><div class="rub-p">~3 pts</div></div>
+  </div>
+
+  <!-- Assignment 2 -->
+  <div class="asgn-hdr" style="margin-top:10px;"><h3>Assignment 2 — SDG Theory Analysis Paper</h3><div class="pts">📅 Due: Friday, April 3 · 20 Points · 3–4 double-spaced pages</div></div>
+  <div class="asgn-body">
+    <p style="font-size:.9em;margin-bottom:14px;"><strong>Prompt:</strong> Pick ONE of the 17 SDGs. (1) Analyze which theory/theories are reflected in the goal and targets. (2) Propose a strategy for achieving it based on that theory.</p>
+    <div class="grid2">
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📋 Step-by-Step Checklist</h4>
+        <ul class="chk">
+          <li>Review the SDG "Facts &amp; Figures" and "Targets" pages at un.org/sustainabledevelopment</li>
+          <li>Select ONE SDG and justify your choice</li>
+          <li>Identify the theory (or theories) most reflected in the goal — explain WHY</li>
+          <li>Show specific connections between goal targets and theory concepts</li>
+          <li>Propose a concrete strategy grounded in your chosen theory</li>
+          <li>Suggest specific policies or actions consistent with the theory</li>
+          <li>Reference relevant course materials throughout</li>
+          <li>Do NOT exceed 4 double-spaced pages</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📐 Suggested Outline</h4>
+        <div class="outline">
+          <ol>
+            <li><strong>Introduction</strong> — Which SDG? Why did you choose it? Brief overview</li>
+            <li><strong>SDG Overview</strong> — Key facts, figures, and selected targets</li>
+            <li><strong>Theoretical Analysis</strong> — Which theory/theories? Explain HOW and WHY</li>
+            <li><strong>Strategy</strong> — Concrete approach based on theory; specific policies/actions</li>
+            <li><strong>Conclusion</strong> — Summary; implications for development practice</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <h4 style="color:var(--navy);margin:14px 0 10px;">🎯 SDG → Theory Matching Guide</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;">
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 1 — No Poverty</strong><br>→ Capabilities (Sen), HRBA, Dependency</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 2 — Zero Hunger</strong><br>→ Modernization, Capabilities, Commons (Ostrom)</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 3 — Good Health</strong><br>→ Capabilities (health = social opportunity), HRBA</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 4 — Quality Education</strong><br>→ Capabilities, Modernization, HRBA</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 5 — Gender Equality</strong><br>→ HRBA, Gender &amp; Dev., Capabilities (Kabeer)</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 10 — Reduced Inequality</strong><br>→ Dependency, Capabilities, Post-Development</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 16 — Peace &amp; Justice</strong><br>→ HRBA, Good Governance, Decentralization</div>
+      <div style="background:#f0f4f8;border-radius:8px;padding:10px;font-size:.82em;border-left:4px solid var(--gold);"><strong>SDG 17 — Partnerships</strong><br>→ Participatory Dev., NGOs (Banks &amp; Hulme), Brand Aid</div>
+    </div>
+  </div>
+
+  <!-- Assignment 3 -->
+  <div class="asgn-hdr" style="margin-top:10px;"><h3>Assignment 3 — Country Study Research Paper &amp; Presentation</h3><div class="pts">📅 Due: Friday, Feb 28 · Paper = 40 pts · Presentation = 10 pts · TOTAL = 50 pts · 15–20 pages · 10-min presentation</div></div>
+  <div class="asgn-body">
+    <p style="font-size:.9em;margin-bottom:14px;"><strong>Prompt:</strong> Analyze a specific country's response to a pressing social development problem. Connect the response to one or more ISED theories. Group project (2–3 people).</p>
+    <div class="grid2">
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📋 Paper Checklist (40 pts)</h4>
+        <ul class="chk">
+          <li>Select a country and a specific social development problem</li>
+          <li>Thorough literature review: overview of problem, impact on wellbeing and development</li>
+          <li>Mix of qualitative AND quantitative sources (academic + grey literature)</li>
+          <li>Review policies, programs, and interventions addressing the problem</li>
+          <li>Note strengths, successes, weaknesses, and failures of each response</li>
+          <li>Identify how one or more ISED theories relates to the country's response</li>
+          <li>Answer: Was the country intentionally following a theory or "school of thought"?</li>
+          <li>Consider whether a combination of theories has more explanatory power</li>
+          <li>Logically structured, clearly written, develops a clear argument</li>
+          <li>15–20 pages; correct citations throughout</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--navy);margin-bottom:10px;">📐 Paper Structure Guide</h4>
+        <div class="outline">
+          <ol>
+            <li><strong>Introduction</strong> (~1 pg) — Country, problem, significance, thesis</li>
+            <li><strong>Background / Literature Review</strong> (~3–4 pg) — Problem overview, scope, impacts on wellbeing &amp; development</li>
+            <li><strong>Policy &amp; Program Review</strong> (~4–5 pg) — What has the country done? Strengths and weaknesses of each response</li>
+            <li><strong>Theoretical Analysis</strong> (~4–5 pg) — Which theory/theories explain the responses? How? Why? Was it intentional?</li>
+            <li><strong>Discussion</strong> (~2 pg) — What does theory tell us about what worked/didn't? Implications</li>
+            <li><strong>Conclusion</strong> (~1 pg) — Summary, recommendations, lessons learned</li>
+            <li><strong>References</strong> — Full bibliography</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <h4 style="color:var(--navy);margin:14px 0 10px;">🎤 Presentation Checklist (10 pts) — Max 10 Minutes</h4>
+    <ul class="chk">
+      <li>Provide enough context/background to orient the listener (country + problem)</li>
+      <li>Clearly explain HOW your chosen theory/theories relate to and explain the country's response</li>
+      <li>Use multimedia (PowerPoint, Prezi, or similar)</li>
+      <li>Practice for timing — do NOT exceed 10 minutes</li>
+      <li>Prepare for Q&amp;A from classmates and instructor</li>
+      <li>All group members should speak</li>
+    </ul>
+    <div style="background:#e8f5e9;border-left:4px solid var(--green);padding:13px;border-radius:0 8px 8px 0;margin-top:14px;font-size:.87em;">
+      <strong>💡 Theory-Linking Tip:</strong> Even if a country didn't explicitly choose a theory, ask: Does the response look like Modernization (capital investment, economic growth focus)? Neoliberal (privatization, SAPs)? Capabilities (health/education investment)? Participatory (community-driven programs)? HRBA (rights-based legislation)? Often, a combination of theories provides the most explanatory power.
+    </div>
+  </div>
+</div>
+<footer>🌍 ISED Theory Interactive Study Guide · S50-5030 · Brown School, Washington University in St. Louis<br><span style="font-size:.9em;">Created by <strong>Jenika Towana Scott, M.S.W. (PhD Student)</strong></span></footer>
+</main>
+<script>
+// ── NAVIGATION ──────────────────────────────────────────
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function goTheory(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('theories').classList.add('active');
+  document.querySelector('[data-s="theories"]').classList.add('active');
+  setTimeout(()=>{
+    const el=document.getElementById(id);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});
+      const hdr=el.querySelector('.acc-hdr');
+      if(hdr&&!hdr.classList.contains('open'))toggleAcc(hdr);
+    }
+  },100);
+}
+// ── ACCORDION ───────────────────────────────────────────
+function toggleAcc(hdr){
+  const body=hdr.nextElementSibling;
+  const isOpen=hdr.classList.contains('open');
+  document.querySelectorAll('.acc-hdr').forEach(h=>h.classList.remove('open'));
+  document.querySelectorAll('.acc-body').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){hdr.classList.add('open');body.classList.add('open');}
+}
+// ── READINGS TABS ────────────────────────────────────────
+function showRd(id,btn){
+  document.querySelectorAll('.rd-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.mod-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+// ── COMPARE TABS ─────────────────────────────────────────
+function showCmp(id,btn){
+  document.querySelectorAll('.cmp-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.cmp-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+// ── FLASHCARDS ───────────────────────────────────────────
+const allCards=[
+  {q:"Rostow's 5 Stages of Economic Growth",a:"1. Traditional Society\n2. Pre-Conditions for Take-Off\n3. Take-Off\n4. Drive to Maturity\n5. Age of High Mass Consumption"},
+  {q:"How does Modernization Theory define 'development'?",a:"A linear, universal progression from 'traditional' to 'modern' society, following the Western path, measured primarily by economic growth."},
+  {q:"What are Modernization Theory's key STRENGTHS?",a:"✔ Explains pre-20th century society\n✔ Strong on market exchange dynamics\n✔ Intuitive and widely understood\n✔ Highlights role of capital & technology"},
+  {q:"What are Modernization Theory's key WEAKNESSES?",a:"✘ Assumes universal benefit from growth\n✘ Weak on social outcomes\n✘ Ignores inequality & exploitation\n✘ Ethnocentric — imposes Western path"},
+  {q:"What is Sahlins' 'Original Affluent Society'?",a:"Hunter-gatherer societies met all their needs with minimal work and had abundant leisure time — challenging the assumption that scarcity is a pre-modern condition."},
+  {q:"What is Dependency Theory's core argument?",a:"Development of the Core CAUSES underdevelopment of the Periphery. Economic growth is a zero-sum game — the Core gains at the Periphery's expense through exploitative trade."},
+  {q:"What are the 3 zones of World Systems Theory?",a:"🔴 CORE — wealthy, industrialized, exploiting\n🟡 SEMI-PERIPHERY — middle tier, buffers tensions\n🟢 PERIPHERY — poor, exploited, primary exporters"},
+  {q:"What does 'zero-sum game' mean in Dependency Theory?",a:"Economic growth is zero-sum: the pie doesn't grow for everyone. Gains of the Core come directly at the expense of the Periphery — one's gain is the other's loss."},
+  {q:"What are Dependency Theory's WEAKNESSES?",a:"✘ Cannot explain Asian Tiger economies\n✘ Still focused on economic growth\n✘ Overlooks internal dynamics\n✘ Deterministic — limits agency"},
+  {q:"What is the Washington Consensus?",a:"Standardized policy prescriptions adopted by the IMF, World Bank & US Treasury — required of countries seeking loans. Includes: deregulation, privatization, free trade, austerity."},
+  {q:"List the 6 components of Structural Adjustment Programs (SAPs)",a:"1. Deregulate (remove restrictions on business)\n2. Lower inflation (raise taxes & interest rates)\n3. Reduce budget deficit\n4. Privatize state enterprises\n5. Austerity (cut social spending)\n6. Free Trade (remove tariffs)"},
+  {q:"What are Sen's 5 Real Freedoms?",a:"1. Economic Opportunity\n2. Political Freedom\n3. Social Opportunities (health, education)\n4. Transparency (rule of law, open governance)\n5. Security (free from crime & conflict)"},
+  {q:"How does Sen define 'development'?",a:"Development = the expansion of substantive freedoms and capabilities. It is NOT just income growth. Unfreedoms (poverty, tyranny, poor health) are the real barriers."},
+  {q:"What does the Human Development Index (HDI) measure?",a:"Three dimensions:\n1. Life expectancy at birth (long & healthy life)\n2. Education (adult literacy + enrollment)\n3. Decent standard of living (per capita income)"},
+  {q:"Who are the key authors of Post-Development theory?",a:"🇨🇴 Arturo Escobar (Colombian)\n🇬🇧 Robert Chambers (British)\n🏛 James Ferguson & Larry Lohmann\n📚 Piers Blaikie"},
+  {q:"Escobar's core argument in Post-Development",a:"'Development' is a Western discourse invented after WWII that constructs the Third World as backward and inferior, justifying neocolonial interventions and destroying local knowledge systems."},
+  {q:"What is the 'Anti-Politics Machine'? (Ferguson & Lohmann)",a:"Development organizations systematically depoliticize poverty — converting complex structural/political problems into technical ones. This expands bureaucratic power while making inequality invisible."},
+  {q:"Post-Development STRENGTHS",a:"✔ Challenges Western universalism\n✔ Values local knowledge & context\n✔ Applicable globally & domestically\n✔ Fosters equity through negotiated meaning\n✔ Considers mezzo-level dynamics"},
+  {q:"Post-Development WEAKNESSES",a:"✘ Siloes communities from one another\n✘ Conflicts with human rights universalism\n✘ Inefficient & contentious\n✘ Romanticizes local communities\n✘ Unrealistic outside global economy"},
+  {q:"What is Arnstein's Ladder of Participation?",a:"8 rungs from bottom to top:\nNon-participation: Manipulation → Therapy\nTokenism: Informing → Consulting → Placating\nCitizen Power: Partnership → Delegated Power → Citizen Control"},
+  {q:"What does PRA stand for? What is it?",a:"Participatory Rural Appraisal — a methodology that engages local communities as equal partners. Prioritizes local knowledge, lived experience, and community ownership over external expert knowledge."},
+  {q:"Kapoor's critique of Participatory Development",a:"Despite rhetoric of inclusion, power imbalances PERSIST. Facilitators manipulate processes; elite capture is common; the 'desire' to participate can reinforce existing hierarchies rather than challenge them."},
+  {q:"What is a Theory of Change (TOC)?",a:"A broad, conceptual map showing WHY a program leads to change. Makes assumptions explicit through if-then causal logic.\nUSAID Components: Context · Outcomes · Leverage Points · Interventions · Assumptions"},
+  {q:"What are the components of a Logic Model?",a:"Left → Right:\nInputs → Activities → Outputs → Outcomes → Goal\n+ Indicators at each level (must be QQT: Quantity, Quality, Timeframe)"},
+  {q:"What does QQT stand for in indicator development?",a:"Q — Quantity (how much / how many?)\nQ — Quality (to what standard?)\nT — Time (by when?)\nAll good indicators must address all three dimensions."},
+  {q:"Key difference: Output vs. Outcome",a:"OUTPUT = Direct product of an activity (units of service; # of people trained)\nOUTCOME = Change in the target population (knowledge, attitude, behavior, status)"},
+  {q:"How is Good Governance defined? (Fukuyama)",a:"A government's ability to make and enforce rules and deliver services — regardless of the GOALS being pursued. Quality of governance ≠ the goals themselves."},
+  {q:"What are the 3 UN Principles of Effective Governance?",a:"1. EFFECTIVENESS — competence, sound policymaking, service delivery\n2. ACCOUNTABILITY — integrity, transparency, oversight\n3. INCLUSIVENESS — participation, non-discrimination, social cohesion"},
+  {q:"What does HRBA stand for? What does it do?",a:"Human Rights-Based Approach — transforms development from meeting needs to enabling people to CLAIM rights. Grounded in international human rights law (UNDHR, CEDAW, CRC, etc.)."},
+  {q:"In HRBA: Who are Rights Holders and Duty Bearers?",a:"RIGHTS HOLDERS = People / Citizens (everyone)\nDUTY BEARERS = The State (and increasingly: corporations, international organizations)\nHuman rights are universal birthrights — NOT granted by government."},
+  {q:"Chant & Sweetman's critique of 'Smart Economics'",a:"'Smart Economics' (e.g., the Girl Effect) instrumentalizes women for EFFICIENCY — treating gender equality as a tool for economic growth, not as a right. It fixes women, not the world."},
+  {q:"Hardin's 'Tragedy of the Commons' (1968)",a:"Individuals acting in self-interest will inevitably over-exploit shared (common) resources, leading to depletion. Solution: privatize OR impose central government control over all commons."},
+  {q:"Ostrom's challenge to Hardin (2000)",a:"Empirically documented hundreds of cases where communities SUCCESSFULLY self-govern shared resources through institutional rules, monitoring, and sanctions — no privatization or central control needed."},
+  {q:"What makes a good theory? (7 criteria)",a:"1. Dynamic / Predictive\n2. Parsimonious (simple but powerful)\n3. Non-Obvious (reveals the non-evident)\n4. Versatile (applies across contexts)\n5. Comprehensive yet Balanced\n6. Provocative (sparks debate)\n7. Testable (can be falsified)"},
+  {q:"The DAUCA Theory Discussion Framework",a:"D — Define: What is it?\nA — Attend: What does it cause you to pay attention to?\nU — Appreciate: What are its strengths?\nC — Critique: What are its weaknesses?\nA — Apply: How is it used in practice?"},
+  {q:"How did 'development' change after 1945?",a:"Pre-1945: organic, natural process. Post-1945 (Truman's Point 4, 1949): development became an intentional enterprise — something DONE to someone. Ushered in by donor countries, IMF, World Bank."},
+  {q:"What are the Bretton Woods Institutions?",a:"The IMF (International Monetary Fund) and World Bank, established at Bretton Woods, NH (1944) to rebuild the international economic order after WWII. Key architects of development policy."},
+  {q:"Agarwal's finding on participation & gender",a:"Women are SYSTEMATICALLY EXCLUDED from participatory processes in South Asian community forestry despite 'community participation' rhetoric. She calls this 'participatory exclusions.'"},
+  {q:"What is 'Brand Aid'? (Ponte & Richey)",a:"Cause-related marketing where commercial brands (e.g., Product RED) link purchasing decisions to development outcomes — commodifying compassion and potentially depoliticizing poverty's structural causes."},
+  {q:"Kabeer's empowerment framework",a:"Empowerment = Agency + Resources + Achievements\nTrue empowerment requires MEANINGFUL CHOICES about matters affecting one's life — not just access to programs, but substantive freedom to act."}
+];
+let fcDeck=[...allCards];
+let fcIdx=0;
+let fcFlipped=false;
+function renderCard(){
+  const c=fcDeck[fcIdx];
+  document.getElementById('fc-q').textContent=c.q;
+  document.getElementById('fc-a').textContent=c.a;
+  document.getElementById('fc-prog').textContent=`Card ${fcIdx+1} of ${fcDeck.length}`;
+  document.getElementById('fc-bar').style.width=((fcIdx+1)/fcDeck.length*100)+'%';
+  const inner=document.getElementById('fc-inner');
+  inner.classList.remove('flipped');
+  fcFlipped=false;
+}
+function flipCard(){
+  const inner=document.getElementById('fc-inner');
+  fcFlipped=!fcFlipped;
+  inner.classList.toggle('flipped',fcFlipped);
+}
+function nextCard(){fcIdx=(fcIdx+1)%fcDeck.length;renderCard();}
+function prevCard(){fcIdx=(fcIdx-1+fcDeck.length)%fcDeck.length;renderCard();}
+function shuffleCards(){
+  for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}
+  fcIdx=0;renderCard();
+}
+renderCard();
+</script>
+<script>
+// ── QUIZ DATA ────────────────────────────────────────────
+const quizData=[
+  {m:4,q:"According to Rostow, what is the THIRD stage of economic growth?",opts:["Traditional Society","Drive to Maturity","Take-Off","Pre-Conditions for Take-Off"],ans:2,exp:"Take-Off is Stage 3 — the critical phase where growth becomes self-sustaining and industrialization begins."},
+  {m:4,q:"Which theorist described pre-industrial hunter-gatherers as 'the Original Affluent Society'?",opts:["Rostow","Midgeley","Carneiro","Marshall Sahlins"],ans:3,exp:"Sahlins (1972) argued that hunter-gatherers actually met all their needs easily and had more leisure than modern workers."},
+  {m:4,q:"Modernization Theory primarily views economic development as:",opts:["A zero-sum game between nations","A linear, universal path from traditional to modern","A Western discourse of oppression","A participatory, community-led process"],ans:1,exp:"Modernization assumes all countries follow the same linear path — from traditional to modern — based on the Western experience."},
+  {m:4,q:"Modernization Theory's biggest weakness is that it:",opts:["Was developed in the Global South","Assumes universal benefit from economic growth — ignoring inequality","Focuses too much on social outcomes","Requires community participation"],ans:1,exp:"Modernization accepts exploitation and marginalization as necessary costs; it prioritizes quantity of growth over quality."},
+  {m:4,q:"What post-WWII event formalized development as an intentional global enterprise?",opts:["The founding of the UN","Truman's Point 4 speech (1949) and the Bretton Woods institutions","The Marshall Plan only","The Cold War arms race"],ans:1,exp:"Truman's 1949 inaugural address (Point 4) + Bretton Woods institutions (IMF, World Bank) launched the development era."},
+  {m:5,q:"Dependency Theory emerged primarily from which region?",opts:["East Asia","Sub-Saharan Africa","Latin America","Western Europe"],ans:2,exp:"Dependency Theory was developed in Latin America by economists like Raul Prebisch and Theotônio Dos Santos in the 1950s–60s."},
+  {m:5,q:"Who developed World Systems Theory?",opts:["Raul Prebisch","Theotônio Dos Santos","Immanuel Wallerstein","James Ferguson"],ans:2,exp:"Wallerstein, an American sociologist at Yale, developed World Systems Theory as an evolution of Dependency Theory."},
+  {m:5,q:"In World Systems Theory, which countries are most exploited?",opts:["The Semi-Periphery","The Periphery","The Core","All zones equally"],ans:1,exp:"Peripheral countries export raw materials and cheap labor; their development is blocked by Core extraction and unequal exchange."},
+  {m:5,q:"A major weakness of Dependency Theory is that it:",opts:["Focuses on participatory development","Cannot explain the economic rise of Asian Tiger economies","Ignores Western dominance","Over-emphasizes social outcomes"],ans:1,exp:"South Korea, Taiwan, Singapore, and Hong Kong grew rapidly despite being in the 'periphery' — which Dependency Theory cannot explain."},
+  {m:5,q:"According to Dependency Theory, trade between Core and Periphery is:",opts:["Mutually beneficial for all","Controlled by free markets","Dominated by Core monopolies — unequal and exploitative","Based on fair comparative advantage"],ans:2,exp:"Dos Santos argues Peripheral countries are locked into exporting primary commodities at prices controlled by Core monopolies."},
+  {m:6,q:"The Washington Consensus was adopted by which institutions?",opts:["UN, EU, and NATO","IMF, World Bank, and US Treasury","OECD and African Development Bank","WTO and G7 nations"],ans:1,exp:"The Washington Consensus = standardized policy prescriptions required by the IMF, World Bank, and US Treasury for countries seeking loans."},
+  {m:6,q:"Which of the following is NOT a component of Structural Adjustment Programs?",opts:["Privatize state enterprises","Increase social spending on education","Implement free trade (remove tariffs)","Reduce budget deficits through austerity"],ans:1,exp:"SAPs required CUTTING social spending (austerity), not increasing it. This is one of Stiglitz's key criticisms."},
+  {m:6,q:"Stiglitz's main critique of globalization and SAPs is that:",opts:["Free markets always produce equitable outcomes","IMF policies worsened inequality and poverty in developing countries","Structural adjustment improved social outcomes","Developing countries welcomed SAP conditionality"],ans:1,exp:"Stiglitz argues SAPs were driven by ideology, not evidence, and systematically harmed the poor through austerity and privatization."},
+  {m:6,q:"Riddell (1992) showed that SAPs in Sub-Saharan Africa:",opts:["Produced strong economic and social gains","Had no measurable effect on development","Worsened poverty and eroded social services","Were successfully adapted to local contexts"],ans:2,exp:"Riddell documented how SAPs devastated Sub-Saharan Africa: slower growth, reduced social services, and increased poverty."},
+  {m:7,q:"Amartya Sen argues that development should be understood as:",opts:["Maximizing GDP per capita","Expansion of substantive freedoms and capabilities","Following Rostow's stages of growth","Adoption of Western democratic values"],ans:1,exp:"Sen's capabilities approach redefines development as freedom — the ability to live a life one has reason to value."},
+  {m:7,q:"Which of the following is NOT one of Sen's five Real Freedoms?",opts:["Economic opportunity","Political freedom","Military security","Social opportunities (health, education)"],ans:2,exp:"Sen's 5 freedoms are: Economic opportunity, Political freedom, Social opportunities, Transparency, and Security (from crime — not military security)."},
+  {m:7,q:"The Human Development Index (HDI) measures development using:",opts:["GDP alone","Life expectancy, education, and income per capita","Political freedom and trade openness","Social cohesion and institutional quality"],ans:1,exp:"The HDI (created by Mahbub ul Haq) combines: 1) Life expectancy, 2) Education/knowledge, 3) Standard of living (income)."},
+  {m:7,q:"Kabeer's empowerment framework is built on:",opts:["Property rights and land ownership only","Agency + Access to Resources + Achievements","State-led redistribution programs","Income generation and microfinance"],ans:1,exp:"Kabeer argues true empowerment requires all three: agency (ability to choose), resources (enablers), and achievements (outcomes)."},
+  {m:7,q:"Easterly et al. (2006) argue that which factor is critical for sustained growth?",opts:["Foreign aid volumes","Free trade agreements","Social cohesion and institutional quality","Military stability"],ans:2,exp:"Easterly finds that social cohesion — quality of relationships and trust within society — builds better institutions, which drive growth."},
+  {m:8,q:"Escobar argues that 'development' is primarily:",opts:["A neutral scientific framework for poverty reduction","A Western discourse that constructed the Third World as backward","An African concept for self-determination","A participatory approach to community needs"],ans:1,exp:"Escobar shows how post-WWII 'development' created a regime of representation that justified Western intervention by labeling the Global South as deficient."},
+  {m:8,q:"The 'anti-politics machine' concept (Ferguson & Lohmann) refers to:",opts:["Governments suppressing political opposition","Development organizations depoliticizing poverty through technical solutions","NGOs avoiding electoral politics","Post-development theorists rejecting democracy"],ans:1,exp:"Ferguson showed how development in Lesotho converted a political problem (land inequality) into a technical one (lack of credit/infrastructure), reinforcing state power."},
+  {m:8,q:"A key STRENGTH of Post-Development Theory is that it:",opts:["Promotes universal economic growth metrics","Is fully compatible with human rights universalism","Highlights the importance of local knowledge, context, and power dynamics","Is easily scalable across all development contexts"],ans:2,exp:"Post-Development correctly identifies that development ignores local knowledge and that Western frameworks carry hidden power structures."},
+  {m:8,q:"Blaikie (2000) primarily critiques post-development for:",opts:["Being too focused on economic growth","Romanticizing local communities and neglecting material poverty","Ignoring environmental factors","Supporting structural adjustment"],ans:1,exp:"Blaikie appreciates Post-Development's critique but warns it can romanticize local communities and ignore real material conditions of poverty."},
+  {m:9,q:"Arnstein's 'Ladder of Participation' describes:",opts:["Stages of economic modernization","Levels of citizen participation from non-participation to citizen power","Rungs of capability development","Steps in a logic model process"],ans:1,exp:"Arnstein's 8-rung ladder ranges from Manipulation (bottom) to Citizen Control (top), revealing the spectrum of genuine vs. tokenistic participation."},
+  {m:9,q:"PRA stands for:",opts:["Poverty Reduction Approach","Participatory Rural Appraisal","Program Resource Allocation","Post-Reform Assistance"],ans:1,exp:"Participatory Rural Appraisal is a methodology developed by Robert Chambers that prioritizes local knowledge and community-led problem definition."},
+  {m:9,q:"Kapoor's critique of participatory development argues:",opts:["Local communities never want to participate","Participation always produces equitable outcomes","Power imbalances persist despite participatory rhetoric; elite capture is common","Participation is always too expensive"],ans:2,exp:"Kapoor uses Spivak and Lacan to show that participatory processes can reinforce existing hierarchies rather than transforming them."},
+  {m:9,q:"Agarwal's research on South Asian community forestry found:",opts:["Women fully participate in all decisions","Participatory exclusions systematically marginalize women despite community rhetoric","Men and women participate equally","Community forestry always fails without external experts"],ans:1,exp:"Agarwal documents how women are formally included but substantively excluded from decision-making in community forestry governance."},
+  {m:9,q:"Which is a KEY WEAKNESS of Participatory Development?",opts:["It is too fast-moving","It completely ignores local knowledge","It is difficult to scale and can be hijacked by local elites","It always requires costly external experts"],ans:2,exp:"Participatory approaches are slow, hard to scale, and vulnerable to elite capture — local power dynamics don't disappear just because 'participation' is invoked."},
+  {m:10,q:"A Theory of Change (TOC) differs from a Logic Model primarily because:",opts:["TOC is more practical and step-by-step; Logic Model is broader","TOC is broader and makes assumptions explicit; Logic Model is more operational","They are identical planning tools","Logic Models are only for governments"],ans:1,exp:"TOC asks WHY change will happen (causal theory + assumptions); Logic Model asks HOW (operational inputs-to-outputs pathway)."},
+  {m:10,q:"In a Logic Model, 'Outputs' are best defined as:",opts:["Large-scale, long-term community impact","Changes in knowledge or behavior of participants","Direct products of activities — the units of service delivered","Resources needed to run the program"],ans:2,exp:"Outputs = direct products of activities (e.g., # of workshops held, # of people trained). NOT the same as outcomes (changes in people)."},
+  {m:10,q:"QQT in indicator development stands for:",opts:["Qualitative, Quantitative, Testable","Quantity, Quality, Timeframe","Quota, Quality, Testing","Quantifiable, Qualified, Time-bound"],ans:1,exp:"Every good indicator must specify: Quantity (how much?), Quality (to what standard?), and Timeframe (by when?)."},
+  {m:10,q:"Which is NOT a component of the USAID Theory of Change framework?",opts:["Context","Budget line items","Assumptions","Leverage Points"],ans:1,exp:"USAID's TOC has 5 components: Context, Outcomes, Leverage Points, Interventions, and Assumptions. Budget is operational, not part of the TOC."},
+  {m:11,q:"HRBA transforms development practice by:",opts:["Focusing exclusively on economic growth","Moving from a needs-based to a rights-based framework","Requiring privatization of all social services","Emphasizing military and physical security"],ans:1,exp:"HRBA reframes people as rights-holders (not passive recipients) and states as duty-bearers (not optional providers)."},
+  {m:11,q:"In HRBA, the State is called the:",opts:["Rights-Holder","Partner Organization","Duty-Bearer","Primary Beneficiary"],ans:2,exp:"The State is the primary Duty-Bearer — obligated under international human rights law to fulfill, protect, and respect rights."},
+  {m:11,q:"Chant & Sweetman critique 'smart economics' because it:",opts:["Gives women too much political power","Instrumentalizes women for efficiency gains without addressing structural inequality","Ignores economic development entirely","Focuses too narrowly on gender rather than class"],ans:1,exp:"'Smart economics' (e.g., the Girl Effect) uses women as instruments of growth — fixing women rather than fixing the world's structural inequalities."},
+  {m:11,q:"Kabeer defines women's empowerment through:",opts:["Property ownership only","Political representation in parliament","Agency + Access to Resources + Achievements","Income generation and microfinance access"],ans:2,exp:"Kabeer's framework: Empowerment requires agency (ability to make choices), resources (enablers of choice), and achievements (outcomes of choices)."},
+  {m:13,q:"Hardin's 'Tragedy of the Commons' (1968) argues that:",opts:["Communities can always self-govern shared resources","Shared resources inevitably get depleted without privatization or central control","International governance is the only solution","All commons should be nationalized immediately"],ans:1,exp:"Hardin's mathematical argument: self-interested individuals will always over-exploit shared resources — only privatization or central control can prevent collapse."},
+  {m:13,q:"Ostrom's research fundamentally challenged Hardin by:",opts:["Agreeing that commons always fail eventually","Showing communities CAN successfully self-govern shared resources through institutions","Proposing full privatization of all natural resources","Arguing that UN oversight is always necessary"],ans:1,exp:"Ostrom won the 2009 Nobel Prize in Economics for empirically documenting hundreds of successful community-governed commons worldwide."},
+  {m:13,q:"Faguet (2014) found that decentralization:",opts:["Always reduces government accountability","Can improve development outcomes when local capacity, accountability mechanisms, and resources are present","Has no measurable effect on development","Always reinforces local elite power"],ans:1,exp:"Faguet's Bolivia case study shows decentralization significantly improved health and education outcomes — but institutional design matters critically."},
+  {m:13,q:"Abrahamsen's critique of 'Good Governance' is that:",opts:["Good governance is always beneficial for developing countries","The discourse legitimizes Western conditionality and intervention under apolitical-sounding language","Decentralization is always harmful","Good governance can only work in wealthy countries"],ans:1,exp:"Abrahamsen shows how 'good governance' language is seductive — it sounds neutral and technical but carries hidden political agendas and justifies donor conditionality."}
+];
+
+let qBank=[],qIdx=0,qScore=0,qAnswered=false;
+
+function loadQuiz(){
+  const mod=document.getElementById('quiz-mod').value;
+  qBank=mod==='all'?[...quizData]:quizData.filter(q=>q.m==mod);
+  qBank=qBank.sort(()=>Math.random()-0.5);
+  qIdx=0;qScore=0;qAnswered=false;
+  updateScorePill();
+  showQuestion();
+}
+
+function updateScorePill(){
+  document.getElementById('quiz-score').textContent=`Score: ${qScore} / ${qIdx}`;
+}
+
+function showQuestion(){
+  const area=document.getElementById('quiz-area');
+  if(qBank.length===0){area.innerHTML='<div class="q-card"><p style="color:var(--muted);">No questions for this module yet. Try "All Modules"!</p></div>';return;}
+  if(qIdx>=qBank.length){
+    const pct=Math.round(qScore/qBank.length*100);
+    let emoji='🎉',msg='Excellent work!';
+    if(pct<50){emoji='📚';msg='Keep studying — you\'ve got this!';}
+    else if(pct<75){emoji='👍';msg='Good effort! Review the weaker areas.';}
+    else if(pct<90){emoji='🌟';msg='Great job! Almost perfect!';}
+    area.innerHTML=`<div class="result-box"><div class="big">${emoji}</div><div class="sc">${qScore}/${qBank.length} (${pct}%)</div><p class="result-msg">${msg}</p><br><button class="btn btn-navy" onclick="loadQuiz()" style="margin-right:10px">🔄 Retry</button><button class="btn btn-gold" onclick="document.getElementById('quiz-mod').value='all';loadQuiz()">All Modules</button></div>`;
+    return;
+  }
+  const q=qBank[qIdx];
+  const pct=Math.round((qIdx/qBank.length)*100);
+  document.getElementById('quiz-bar').style.width=pct+'%';
+  const modNames={4:'Modernization',5:'Dependency/World Systems',6:'Structural Adjustment',7:'Capabilities',8:'Post-Development',9:'Participatory Dev.',10:'TOC & Logic Models',11:'Human Rights & Gender',13:'Good Governance'};
+  area.innerHTML=`
+    <div class="q-card">
+      <div class="q-badge">MOD ${q.m} — ${modNames[q.m]||''}</div>
+      <div class="q-text">Q${qIdx+1}. ${q.q}</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="checkAns(this,${i},${q.ans},'${q.exp.replace(/'/g,"&#39;")}')">${o}</button>`).join('')}</div>
+      <div class="fb" id="qfb"></div>
+    </div>
+    <button class="btn btn-navy" id="qnext" onclick="nextQ()" style="display:none;margin-top:10px;">Next Question ▶</button>`;
+  qAnswered=false;
+}
+
+function checkAns(el,chosen,correct,exp){
+  if(qAnswered)return;
+  qAnswered=true;
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach((o,i)=>{
+    o.classList.add('disabled');
+    if(i===correct)o.classList.add('correct');
+    else if(i===chosen)o.classList.add('wrong');
+  });
+  const fb=document.getElementById('qfb');
+  if(chosen===correct){qScore++;fb.textContent='✅ Correct! '+exp;fb.className='fb correct';}
+  else{fb.textContent='❌ Not quite. '+exp;fb.className='fb wrong';}
+  qIdx++;
+  updateScorePill();
+  document.getElementById('qnext').style.display='inline-block';
+}
+
+function nextQ(){showQuestion();}
+loadQuiz();
+</script>
+<script>
+// ── KAHOOT ───────────────────────────────────────────────
+const kahootQs=[
+  {q:"Who wrote 'The Stages of Economic Growth' — the foundation of Modernization Theory?",opts:["Amartya Sen","Immanuel Wallerstein","W.W. Rostow","Arturo Escobar"],ans:2,t:20},
+  {q:"In World Systems Theory, which zone EXPLOITS all others?",opts:["Semi-Periphery","Periphery","Core","Colony"],ans:2,t:20},
+  {q:"SAP stands for...",opts:["Sustainable Aid Program","Social Action Plan","Structural Adjustment Program","Strategic Assistance Package"],ans:2,t:15},
+  {q:"Amartya Sen defines development as expansion of...",opts:["GDP and national income","Military power","Freedoms and Capabilities","Trade and investment"],ans:2,t:20},
+  {q:"Who coined the 'Anti-Politics Machine' concept?",opts:["Arturo Escobar","James Ferguson","Robert Chambers","Ilan Kapoor"],ans:1,t:25},
+  {q:"Arnstein's Ladder describes levels of...",opts:["Economic development stages","State governance quality","Citizen Participation","UN membership criteria"],ans:2,t:20},
+  {q:"How many stages does Rostow's growth model have?",opts:["3","4","5","7"],ans:2,t:15},
+  {q:"The Washington Consensus was adopted by the IMF, World Bank, and...",opts:["United Nations","US Treasury Department","NATO","World Trade Organization"],ans:1,t:20},
+  {q:"Marshall Sahlins called hunter-gatherers 'affluent' because they...",opts:["Had gold and silver","Met needs easily and had abundant leisure time","Invented capitalism","Controlled global trade routes"],ans:1,t:25},
+  {q:"In HRBA, the State is called the...",opts:["Rights-Holder","NGO Partner","Duty-Bearer","Primary Beneficiary"],ans:2,t:20},
+  {q:"Ostrom's Nobel Prize-winning research challenged whose famous theory?",opts:["Amartya Sen","Arturo Escobar","Garrett Hardin","Immanuel Wallerstein"],ans:2,t:20},
+  {q:"TOC stands for...",opts:["Theory of Change","Transfer of Capacity","Total Outcome Count","Theory of Commons"],ans:0,t:15},
+  {q:"Dependency Theory was born in which region?",opts:["Sub-Saharan Africa","South Asia","Latin America","Eastern Europe"],ans:2,t:20},
+  {q:"The first Human Development Report was published in...",opts:["1980","1985","1990","1995"],ans:2,t:25},
+  {q:"Chant & Sweetman critique 'smart economics' for...",opts:["Being too costly","Ignoring economic growth","Instrumentalizing women for efficiency gains","Focusing too much on men"],ans:2,t:25}
+];
+
+let khIdx=0,khScore=0,khTimer=null,khActive=false;
+const shapes=['▲','◆','●','■'];
+const kclasses=['k-r','k-b','k-y','k-g'];
+
+function startKahoot(){
+  khIdx=0;khScore=0;khActive=true;
+  showKahootQ();
+}
+
+function showKahootQ(){
+  if(khIdx>=kahootQs.length){endKahoot();return;}
+  const q=kahootQs[khIdx];
+  let t=q.t;
+  clearInterval(khTimer);
+  document.getElementById('kh-area').innerHTML=`
+    <div class="kh-sc">⭐ Score: ${khScore} pts | Question ${khIdx+1} of ${kahootQs.length}</div>
+    <div class="kh-q">${q.q}</div>
+    <div class="kh-timer" id="kh-t">${t}</div>
+    <div class="kh-ans">${q.opts.map((o,i)=>`
+      <button class="${'kh-btn '+kclasses[i]}" onclick="khAnswer(${i},${q.ans},${q.t})" id="khb${i}">
+        <span class="k-shape">${shapes[i]}</span>${o}
+      </button>`).join('')}
+    </div>
+    <div class="kh-fb" id="kh-fb"></div>
+    <div style="text-align:center;margin-top:14px;display:none;" id="kh-next">
+      <button class="btn btn-gold" onclick="khNext()" style="font-size:1em;padding:12px 30px;">Next ▶</button>
+    </div>`;
+  khTimer=setInterval(()=>{
+    t--;
+    const el=document.getElementById('kh-t');
+    if(el)el.textContent=t;
+    if(t<=0){clearInterval(khTimer);khTimeout();}
+  },1000);
+}
+
+function khAnswer(chosen,correct,maxT){
+  if(!khActive)return;
+  clearInterval(khTimer);
+  khActive=false;
+  const rem=parseInt(document.getElementById('kh-t').textContent)||0;
+  const pts=chosen===correct?Math.round(1000*(rem/maxT)+200):0;
+  if(chosen===correct)khScore+=pts;
+  document.querySelectorAll('.kh-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.style.outline='4px solid #fff';
+    else if(i===chosen)b.style.opacity='0.4';
+  });
+  const fb=document.getElementById('kh-fb');
+  if(chosen===correct){fb.textContent=`🎉 Correct! +${pts} pts`;fb.className='kh-fb correct';}
+  else{fb.textContent=`❌ Incorrect! Correct answer: ${['▲','◆','●','■'][correct]}`;fb.className='kh-fb wrong';}
+  const nx=document.getElementById('kh-next');
+  if(nx)nx.style.display='block';
+  khIdx++;
+}
+
+function khTimeout(){
+  khActive=false;
+  document.querySelectorAll('.kh-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===kahootQs[khIdx]?.ans)b.style.outline='4px solid #fff';
+  });
+  const fb=document.getElementById('kh-fb');
+  if(fb){fb.textContent='⏰ Time\'s up!';fb.className='kh-fb wrong';}
+  const nx=document.getElementById('kh-next');
+  if(nx)nx.style.display='block';
+  khIdx++;
+}
+
+function khNext(){khActive=true;showKahootQ();}
+
+function endKahoot(){
+  const pct=Math.round(khScore/(15*1200)*100);
+  let msg='Keep practicing!';
+  if(khScore>10000)msg='You are an ISED Theory master! 🏆';
+  else if(khScore>6000)msg='Great job — strong theory knowledge! 🌟';
+  else if(khScore>3000)msg='Good start — review the modules and try again! 📚';
+  document.getElementById('kh-area').innerHTML=`
+    <div class="kh-results">
+      <h2>🎮 Game Over!</h2>
+      <p style="margin-bottom:10px;opacity:.85;">Final Score</p>
+      <div class="fscore">${khScore.toLocaleString()} pts</div>
+      <p style="margin-top:10px;opacity:.85;">${msg}</p>
+      <br>
+      <button class="btn btn-gold" onclick="startKahoot()" style="font-size:1em;padding:12px 28px;">🔄 Play Again</button>
+    </div>`;
+}
+</script>
+</body>
+</html>
